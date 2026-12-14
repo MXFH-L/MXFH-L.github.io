@@ -3,7 +3,7 @@ core/coordinator.py — 协调者（顶层 Agent）
 
 职责：
   · 组装所有依赖（受 AgentConfig 驱动）
-  · 决定任务级流程：snapshot → run loop → record/rollback
+  · 决定任务级流程：记录起始提交 → run loop → 归档结果
   · 统一异常处理边界
 """
 from __future__ import annotations
@@ -123,31 +123,23 @@ class Coordinator:
         """处理一次用户任务的完整生命周期。"""
         state = self.state_store.load()
         state.current_task = user_input[:200]
+        # HEAD 仅标识已提交的内容，无法恢复任务开始前的暂存区和未提交改动。
+        state.last_safe_commit = self.rollback.snapshot()
         self.state_store.save(state)
-
-        # 任务开始前打快照，失败时回滚
-        self.rollback.snapshot()
 
         try:
             outcome = self.loop.run(user_input, state)
         except AgentError as e:
             log.error("任务失败：%s", e)
-            self.rollback.rollback(reason=str(e))
-            self.state_store.record_task(
-                self.state_store.load(),
-                user_input=user_input,
-                summary=f"失败：{e}",
-                posts_created=[],
-                status="rolled_back",
-            )
-            return LoopOutcome(
+            anchor = (f"任务开始时的提交为 {state.last_safe_commit}。"
+                      if state.last_safe_commit else "未取得任务开始时的提交。")
+            outcome = LoopOutcome(
                 success=False,
-                final_message=f"任务失败并已回滚。原因：{e}",
+                final_message=f"任务失败，已保留当前工作区，未自动回滚。{anchor}请核对 git status。原因：{e}",
                 new_posts=[],
                 iterations=0,
             )
 
-        # 成功路径
         status = "completed" if outcome.success else "failed"
         self.state_store.record_task(
             self.state_store.load(),

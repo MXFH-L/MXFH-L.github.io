@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>基于企业微信的团队管理实施方案 · 邬昱源</title>
+  <link rel="stylesheet" href="assets/stage.css">
+  <script defer src="assets/stage.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="#0" aria-label="课题组汇报封面">
+    <svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 8 18 0l17 8-17 8z" fill="#c86522"/><path d="m1 16 17 8 17-8M1 23l17 8 17-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+    课题组<span>团队管理</span>
+  </a>
+  <nav aria-label="章节">
+    <a href="#2">项目管理</a>
+    <a href="#7">知识库</a>
+    <a href="#11">AI 协作</a>
+  </nav>
+</header>
+<main id="stage" aria-label="汇报内容" tabindex="-1">
+  <section class="cover">
+    <div class="cover-text">
+      <h1><span>基于企业微信的</span>团队管理实施方案</h1>
+      <p>汇报人　邬昱源</p>
+      <a href="#1">开始汇报 <span>→</span></a>
+    </div>
+  </section>
+
+  <section hidden>
+    <h2>目录</h2>
+    <div class="content toc">
+      <a href="#2"><i>01</i><strong>项目管理</strong><span>立项与任务、执行反馈、仪表盘、自动提醒与权限</span><b>02–06</b></a>
+      <a href="#7"><i>02</i><strong>知识库</strong><span>知识流动、收录标准、目录架构与纠错机制</span><b>07–10</b></a>
+      <a href="#11"><i>03</i><strong>AI 协作</strong><span>WorkBuddy 技术调用与芋圆知识问答</span><b>11–12</b></a>
+    </div>
+  </section>
+
+  <section hidden>
+    <h2>项目与任务如何进入共享表</h2>
+    <p>共享表用于管理项目，也让项目成员和老师能围绕同一条任务记录交流。</p>
+    <div class="content split">
+      <div>
+        <table class="entry">
+          <thead><tr><th>填报人</th><th>问卷入口</th><th>写入工作表</th></tr></thead>
+          <tbody>
+            <tr><td>项目负责人</td><td>立项问卷</td><td>总项目管理表</td></tr>
+            <tr><td>组内成员</td><td>子任务问卷</td><td>项目子任务表</td></tr>
+          </tbody>
+        </table>
+        <p class="sub">两张表通过“所属项目”关联。</p>
+      </div>
+      <div class="panel">
+        <small>项目实例</small>
+        <h3>叠层系统级失效路径</h3>
+        <div class="metric"><strong>13</strong> 项子任务</div>
+      </div>
+    </div>
+    <p class="note">项目运行依赖知识，项目完成依赖团队。成员共享方法，明确目标，及时反馈风险。</p>
+  </section>
+
+  <section hidden>
+    <h2>任务执行与上级跟进</h2>
+    <p>工作日收到每日提醒后，成员从同一个入口查看安排、进展和上级反馈。</p>
+    <div class="content routes">
+      <div class="hub">查看我的任务</div>
+      <div class="branches">
+        <div><strong>日常执行</strong><p>执行任务 <span>→</span> 更新具体进展 <span>→</span> 返回原任务</p></div>
+        <div><strong>遇到卡点</strong><p>上报问题 <span>→</span> 上级跟进并回填意见 <span>→</span> 查阅后继续执行</p></div>
+        <div><strong>任务完成</strong><p>记录成果与完成时间 <span>→</span> 仪表盘记录 <span>→</span> 负责人确认后删除任务</p></div>
+      </div>
+    </div>
+    <p class="note">日常进展和协调意见都写回原任务，成员能在一处看到前后变化。</p>
+  </section>
+
+  <section hidden>
+    <h2>如何跟进样品老化过程中的 EL 任务</h2>
+    <p>当前正在联系借用红外相机。后两步仅演示需要协调时的做法。</p>
+    <div class="content pair">
+      <div>
+        <h3>项目子任务表</h3>
+        <table class="record">
+          <tbody>
+            <tr><th>任务名称</th><td>样品老化过程中的 EL</td></tr>
+            <tr><th>当前进展</th><td>正在联系借用红外相机</td></tr>
+            <tr><th>卡点上报</th><td>未提供实际记录</td></tr>
+            <tr><th>处理意见</th><td>未提供实际记录</td></tr>
+          </tbody>
+        </table>
+        <small>根据已知信息重建的任务记录</small>
+      </div>
+      <ol class="steps">
+        <li><h3>查看进展</h3><p>确认相机借用的联系进度。</p></li>
+        <li><h3>需要协调时上报</h3><p>写清需要协调什么、希望何时落实。</p></li>
+        <li><h3>查阅处理意见</h3><p>上级把安排填回原任务，成员查阅后继续执行。</p></li>
+      </ol>
+    </div>
+    <p class="note">后续组会可依次汇报已完成的成果、需要协调的卡点和下一阶段节点。</p>
+  </section>
+
+  <section hidden>
+    <h2>项目仪表盘与完成确认</h2>
+    <p>原稿中的仪表盘快照显示，3 个项目共有 16 项子任务，其中 0 项受阻。</p>
+    <div class="content split dashboard">
+      <button class="zoom" type="button" aria-label="放大项目仪表盘">
+        <img src="assets/dashboard.png" alt="项目仪表盘中的项目、子任务、受阻记录及人员分布">
+      </button>
+      <ol class="steps">
+        <li><h3>看整体进度</h3><p>对照不同项目的任务分布，查看受阻情况。</p></li>
+        <li><h3>看成员分工</h3><p>按负责人统计任务记录，了解各成员承担的事务。</p></li>
+        <li><h3>核对已完成任务</h3><p>成员记录成果与完成时间，仪表盘显示记录，负责人确认后删除对应任务。</p></li>
+      </ol>
+    </div>
+    <p class="note">删除任务后能否保留仪表盘历史记录，仍需核对系统设置。</p>
+  </section>
+
+  <section hidden>
+    <h2>自动提醒与共享表权限</h2>
+    <p>已开启 5 项规则，其中 2 项定时触发，3 项由记录变更触发。</p>
+    <div class="content split rules">
+      <table>
+        <thead><tr><th>提醒事项</th><th>触发条件</th><th>通知或处理</th></tr></thead>
+        <tbody>
+          <tr><td>每日任务提醒</td><td>工作日 09:00</td><td>查找项目子任务记录</td></tr>
+          <tr><td>知识库待提交</td><td>周一、三、五 14:00</td><td>查找知识库管理记录并通知</td></tr>
+          <tr><td>卡点反馈</td><td>项目子任务记录内容变更</td><td>发送消息给负责人</td></tr>
+          <tr><td>任务受阻提醒</td><td>总项目管理记录内容变更</td><td>查找项目子任务记录</td></tr>
+          <tr><td>子任务完成</td><td>总项目管理记录内容变更</td><td>通知项目总负责人</td></tr>
+        </tbody>
+      </table>
+      <div class="permissions">
+        <h3>项目子任务表</h3><p>成员可以编辑大部分内容，更新进展、反馈卡点。</p>
+        <h3>其余共享表</h3><p>成员以浏览权限为主，查阅项目与管理信息。</p>
+      </div>
+    </div>
+  </section>
+
+  <section hidden>
+    <h2>知识如何支撑项目和团队</h2>
+    <p>任务需要的知识从哪里来？用过之后，怎么留给下一位成员？</p>
+    <div class="content">
+      <div class="sequence knowledge">
+        <div><small>分享与相互学习</small><h3>团队</h3><p>成员分享经验，讨论适用条件，共同纠错。</p></div>
+        <div><small>积累与管理</small><h3>知识</h3><p>把做法、条件和错误整理成其他成员能查阅的条目。</p></div>
+        <div><small>应用与验证</small><h3>项目</h3><p>在制定方案、开展实验、处理卡点时使用并验证这些方法。</p></div>
+      </div>
+      <p class="return">↶　项目成员把验证过的方法、适用条件和失败经验补回知识库。</p>
+    </div>
+    <p class="note">企业微信提供共同入口。知识能否流动，取决于成员的分享、反馈和持续维护。</p>
+  </section>
+
+  <section hidden>
+    <h2>知识库收录什么</h2>
+    <p>优先记录边界清楚的技术问题，也保留团队协作中能重复使用的流程。</p>
+    <div class="content pair">
+      <div class="panel example">
+        <small>已有条目示意</small>
+        <h3>会议室预约流程</h3>
+        <p>需要预约会议室时，从哪里申请？怎么操作？</p>
+      </div>
+      <ol class="steps">
+        <li><h3>开发</h3><p>从实际问题中整理出一套方法。</p></li>
+        <li><h3>保留</h3><p>记录步骤、适用条件和常见错误。</p></li>
+        <li><h3>转移</h3><p>让下一位成员能够按记录操作。</p></li>
+        <li><h3>扩散</h3><p>在其他任务中复用，补回新发现。</p></li>
+      </ol>
+    </div>
+    <p class="note">收录前先问三个问题。解决什么问题？何时适用？下一位成员如何使用？</p>
+  </section>
+
+  <section hidden>
+    <h2>知识库目录</h2>
+    <p>现有微盘包含 11 个文件夹。为方便查找，建议按使用需求分成四组。</p>
+    <div class="content">
+      <div class="sequence folders">
+        <div><small>01　如何开展工作</small><h3>业务流程</h3><ul><li>科研项目全生命周期</li><li>实验开展与测试</li><li>企业实习与成果转化</li></ul></div>
+        <div><small>02　积累了什么</small><h3>经验资产</h3><ul><li>资料分享</li><li>科研写作</li><li>技术方法</li></ul></div>
+        <div><small>03　用什么开展工作</small><h3>资源工具</h3><ul><li>实验仪器与设备</li><li>科研软件与 AI 工具</li></ul></div>
+        <div><small>04　如何共同开展工作</small><h3>团队协作</h3><ul><li>跨团队协作指南</li><li>行政事务与权限申请</li><li>安全规范与管理制度</li></ul></div>
+      </div>
+    </div>
+    <p class="note">后续拟补充材料耗材和荣誉汇总。先聚合已有内容，明确分类标准，再由 AI 辅助分类。</p>
+  </section>
+
+  <section hidden>
+    <h2>知识有问题，谁负责修正？</h2>
+    <p>使用者反馈，原作者或维护人修订，管理员跟进。如果原作者无法维护，由管理员指定接手人。</p>
+    <div class="content">
+      <div class="sequence revision">
+        <div><small>01　使用者</small><h3>发现问题</h3><p>定位具体条目。</p></div>
+        <div><small>02　使用者</small><h3>提交纠错</h3><p>写明场景与依据。</p></div>
+        <div><small>03　原作者或维护人</small><h3>修订条目</h3><p>修正内容与条件。</p></div>
+        <div><small>04　管理员</small><h3>跟进确认</h3><p>检查处理结果。</p></div>
+        <div><small>05　维护人</small><h3>发布更新</h3><p>在微盘更新原条目。</p></div>
+      </div>
+      <p class="return">↶　使用者回到原条目查阅修订结果，继续复用。</p>
+    </div>
+    <p class="note">需跟进的纠错事项写入项目管理共享表，记录负责人、截止时间和处理结果。</p>
+  </section>
+
+  <section hidden>
+    <h2>AI 如何连接企业微信的组织资源</h2>
+    <p>WorkBuddy 通过企业微信机器人授权与 CLI 技能路由，在授权范围内访问文档及微盘。</p>
+    <div class="content">
+      <div class="sequence tech">
+        <div><small>01　建立连接</small><h3>API 模式机器人</h3><p>用 Bot ID 与 Secret 完成授权，区分机器人与授权人身份。</p></div>
+        <div><small>02　调用通道</small><h3>WorkBuddy</h3><p>安装 @wecom/cli，执行 wecom-cli。</p></div>
+        <div><small>03　技能路由</small><h3>wecomcli-shared</h3><p>检查版本与授权状态，按资源类型加载技能。</p></div>
+        <div><small>04　处理对象</small><h3>文档与微盘</h3><p>选择相应的读写接口，依实际权限执行。</p></div>
+      </div>
+      <div class="resources">
+        <p><b>在线文档</b> doc、sheet、smartsheet、smartpage 负责正文、字段、记录与页面读写。</p>
+        <p><b>微盘</b> disk 与 media 支持目录检索和文件上传下载。</p>
+        <p><b>知识库</b> 客户端管理目录与权限，内容经文档通道写入。</p>
+      </div>
+    </div>
+    <p class="note">检查授权 → 探明对象 → 读清结构 → 执行操作 → 读回验证。内部 ID 和凭据不得对外展示。</p>
+  </section>
+
+  <section hidden>
+    <h2>成员可以直接向芋圆提问</h2>
+    <p>企业微信小管家「芋圆」参考组织文档回答问题，并支持围绕同一主题继续追问。</p>
+    <div class="content">
+      <button class="zoom chat" type="button" aria-label="放大企业微信问答记录">
+        <img src="assets/chat.png" alt="芋圆根据《光电大楼会议室预约》回答 C837 和 C8-3 两间会议室的预约问题">
+      </button>
+      <div class="resources">
+        <p><b>成员提问</b>C837 怎么预约？</p>
+        <p><b>芋圆引用预约文档</b>C837 无需提前预约，查看门口登记表即可。</p>
+        <p><b>继续追问 C8-3</b>另一间会议室需要提前预约，涉及老师代约等条件。</p>
+      </div>
+    </div>
+    <p class="note">回答的准确性仍取决于知识条目的质量和后续维护。</p>
+  </section>
+</main>
+
+<footer>
+  <a href="#1" class="menu" aria-label="目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg><span>目录</span></a>
+  <button id="previous" type="button" aria-label="上一页" title="上一页（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <input type="range" aria-label="跳转到指定页" min="0" max="12" value="0">
+  <button id="next" type="button" aria-label="下一页" title="下一页（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <output aria-live="polite">封面</output>
+  <button id="fullscreen" type="button" aria-label="全屏" title="全屏（F）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+</footer>
+<dialog aria-label="展开图片">
+  <button id="close" type="button" aria-label="关闭图片">×</button>
+  <img alt="">
+</dialog>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<article class="wrap reading">
+  <header>
+    <a href="<%= url_for('articles/') %>" class="return">← 全部文章</a>
+    <h1><%= page.title %></h1>
+    <div class="byline">
+      <time datetime="<%= page.date.format('YYYY-MM-DD') %>"><%= page.date.format('YYYY.MM.DD') %></time>
+      <% page.categories.forEach(category => { %>
+        <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+      <% }) %>
+    </div>
+  </header>
+  <% const contents = toc(page.content, { list_number: false, max_depth: 3 }); if (contents) { %>
+    <details class="contents"><summary>本文目录</summary><%- contents %></details>
+  <% } %>
+  <div class="prose"><%- page.content %></div>
+  <p class="license"><%= config.author %> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a></p>
+  <nav class="neighbors" aria-label="相邻文章">
+    <% for (const [label, item] of [['上一篇', page.prev], ['下一篇', page.next]]) { %>
+      <% if (item) { %><a href="<%= url_for(item.path) %>"><small><%= label %></small><%= item.title %></a><% } %>
+    <% } %>
+  </nav>
+</article>

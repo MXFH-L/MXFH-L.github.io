@@ -103,7 +103,13 @@ class Subagent(ABC):
                     if blk.type != "tool_use":
                         continue
                     log.debug("[%s] 调用工具 %s", self.name, blk.name)
-                    result_str = self.registry.execute(blk.name, blk.input)
+                    # The model only sees selected schemas. Enforce the same list at dispatch.
+                    if blk.name not in self.allowed_tools or self.registry.get(blk.name).requires_approval:
+                        result_str = json.dumps({
+                            "success": False, "error": "该操作需交由主协调者处理"
+                        }, ensure_ascii=False)
+                    else:
+                        result_str = self.registry.execute(blk.name, blk.input)
                     tool_results.append({
                         "type": "tool_result",
                         "tool_use_id": blk.id,

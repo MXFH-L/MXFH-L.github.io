@@ -1,0 +1,29 @@
+<ul class="entries<%= feed ? ' feed' : '' %>">
+  <% let year; const years = new Set(entries.filter(item => !item.draft).map(item => item.date.slice(0, 4)));
+     for (const item of entries) {
+     const currentYear = item.date.slice(0, 4);
+     if (!feed && !item.draft && year !== currentYear && years.size > 1) { %>
+       <li class="year"><h2><%= currentYear %></h2></li>
+     <% }
+     year = currentYear; %>
+    <li>
+      <a class="entry" href="<%= url_for(item.path) %>">
+        <% if (item.draft) { %>
+          <span class="draft">草稿</span>
+        <% } else { %>
+          <time datetime="<%= item.date %>"><%= (feed ? item.date : item.date.slice(5)).replaceAll('-', '.') %></time>
+        <% } %>
+        <div class="entry-text">
+          <% if (feed) { %>
+            <h3><%= item.title %></h3>
+            <% if (item.summary) { %><p><%= item.summary %></p><% } %>
+          <% } else { %>
+            <span class="entry-title"><%= item.title %></span>
+          <% } %>
+        </div>
+        <span class="label"><%= feed ? item.kind : item.label %></span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+    </li>
+  <% } %>
+</ul>

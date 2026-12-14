@@ -1,0 +1,45 @@
+<%
+  const active = page.section ?? 'articles';
+  const heading = page.title || page.category || page.tag || (page.archive ? '文章归档' : '');
+  const title = heading ? heading + ' · ' + config.title : config.title;
+  const description = page.__post ? reading_excerpt(page) : config.description;
+%><!doctype html>
+<html lang="<%= config.language %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>">
+  <meta name="author" content="<%= config.author %>">
+  <link rel="canonical" href="<%= full_url_for(page.path.replace(/index\.html$/, '')) %>">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:type" content="<%= page.__post ? 'article' : 'website' %>">
+  <meta property="og:image" content="<%= full_url_for('media/study.webp') %>">
+  <link rel="icon" href="<%= url_for('media/flower.svg') %>" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= url_for('fanhua.css') %>">
+  <script defer src="<%= url_for('fanhua.js') %>"></script>
+</head>
+<body id="top" class="<%= active || 'home' %>">
+  <a class="skip" href="#<%= active ? 'main' : 'latest' %>">跳到正文</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="主导航">
+      <a class="brand" href="<%= url_for('/') %>" aria-label="<%= config.title %> 首页">
+        <span class="flower" aria-hidden="true"></span>
+        <span class="author"><%= config.author %></span>
+      </a>
+      <div class="nav-list">
+        <% for (const [slug, label] of [['','首页'], ['articles','文章'], ['reports','汇报'], ['about','个人介绍']]) { %>
+          <a href="<%= url_for(slug ? slug + '/' : '/') %>"<% if (active === slug) { %> aria-current="<%= page.__post || page.archive || page.category ? 'location' : 'page' %>"<% } %>><%= label %></a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main id="main"><%- body %></main>
+  <footer class="wrap site-footer">
+    <span>© <%= new Date().getFullYear() %> <%= config.author %></span>
+    <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

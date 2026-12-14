@@ -24,6 +24,11 @@ class CLIApprovalGate:
         print(f"\n{'─' * 60}")
         print(f"⚠️  智能体请求执行需审批的操作：{tool_name}")
         for k, v in arguments.items():
+            if tool_name == "git_commit_push" and k == "paths" and isinstance(v, list):
+                print(f"   提交到 origin/source 的文件（共 {len(v)} 个）")
+                for path in v:
+                    print(f"     {path!r}")
+                continue
             preview = str(v)
             if len(preview) > 200:
                 preview = preview[:200] + "..."

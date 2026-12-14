@@ -1,0 +1,13 @@
+<section class="wrap profile">
+  <img src="<%= url_for('media/winter.webp') %>" alt="雪地里，一位行人从白霜覆盖的树下走过" width="940" height="627">
+  <div class="bio">
+    <h1><%= theme.profile.name %> <i lang="en"><%= config.author %></i></h1>
+    <% for (const line of theme.profile.paragraphs) { %><p><%= line %></p><% } %>
+    <div class="signature">
+      <% for (const [label, href] of Object.entries(theme.profile.links)) { %>
+        <a class="link" href="<%= href %>" target="_blank" rel="noopener noreferrer"><%= label %></a>
+      <% } %>
+    </div>
+  </div>
+  <p class="quote"><%= config.description %>。</p>
+</section>

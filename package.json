@@ -3,10 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "hexo generate",
+    "build": "hexo generate --bail",
+    "preview": "hexo server --ip 127.0.0.1 --local-reports",
+    "reports": "python tools/reports.py",
+    "test": "node --test tests/site.test.cjs",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server --ip 127.0.0.1"
   },
   "hexo": {
     "version": "8.1.1"
@@ -22,6 +25,7 @@
     "hexo-renderer-marked": "^7.0.0",
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
-    "hexo-theme-landscape": "^1.0.0"
+    "hexo-theme-landscape": "^1.0.0",
+    "js-yaml": "^4.1.1"
   }
 }

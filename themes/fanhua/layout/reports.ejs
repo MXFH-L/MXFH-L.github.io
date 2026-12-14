@@ -1,0 +1,25 @@
+<% const published = page.reports; const hasDrafts = page.drafts.length > 0; %>
+<section class="wrap content">
+  <div class="heading">
+    <h1>汇报</h1>
+    <div>
+      <% if (hasDrafts) { %>本地预览<% } else if (published.length) { %>
+        <% if (published[0].date.slice(0,4) === published[published.length-1].date.slice(0,4)) { %>
+          <span class="number"><%= published[0].date.slice(0,4) %></span>
+        <% } %>共 <%= published.length %> 份
+      <% } %>
+    </div>
+  </div>
+  <% if (hasDrafts) { %>
+    <%- partial('rows', { entries: page.drafts, feed: false }) %>
+  <% } %>
+  <% if (published.length) { %>
+    <% if (hasDrafts) { %><h2 class="public-heading">公开汇报<%= published[0].date.slice(0,4) === published[published.length-1].date.slice(0,4) ? ' · ' + published[0].date.slice(0,4) : '' %></h2><% } %>
+    <%- partial('rows', { entries: published, feed: false }) %>
+  <% } else if (!hasDrafts) { %>
+    <div class="empty">
+      <p>暂时还没有公开的汇报。</p>
+      <a class="link" href="<%= url_for('articles/') %>">浏览文章</a>
+    </div>
+  <% } %>
+</section>

@@ -9,3 +9,7 @@ _multiconfig.yml
 .env
 
 .agent_state.json
+.agent/
+__pycache__/
+.report-*/
+.taste-skill/

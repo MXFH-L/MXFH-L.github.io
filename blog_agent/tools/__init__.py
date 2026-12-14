@@ -1,6 +1,7 @@
 """tools/ — 工具层。"""
 from .registry import ToolRegistry, Tool, make_tool
 from .post import build_post_tools
+from .report import build_report_tools
 from .git import build_git_tools
 from .todo import build_todo_tools
 from .filesystem import build_filesystem_tools
@@ -20,6 +21,8 @@ def build_default_registry(cfg: AgentConfig,
     reg = ToolRegistry()
 
     for tool in build_post_tools(cfg):
+        reg.register(tool)
+    for tool in build_report_tools(cfg):
         reg.register(tool)
     for tool in build_git_tools(cfg):
         reg.register(tool)

@@ -9,7 +9,7 @@ tools: ["git_status", "git_current_sha", "git_commit_push", "hexo_deploy"]
 
 ## 发布前检查清单
 1. 调用 git_status 列出本次改动
-2. 列出本次新增/修改了哪些文章
+2. 只选用户确认的文章及其配图、已准备公开的汇报。列出每个文件的仓库相对路径，包括要删除的旧汇报资源。保留其他已暂存的内容。若本次文件只有部分内容已暂存，先请用户核对。
 3. 生成简洁的 commit message：
    - 新增单篇：`新增文章：<标题>`
    - 新增多篇：`新增 N 篇文章`
@@ -17,8 +17,17 @@ tools: ["git_status", "git_current_sha", "git_commit_push", "hexo_deploy"]
 
 ## 完整发布流程
 一次完整的发布需要两步：
-1. `git_commit_push` —— 推送源码到 GitHub（保留版本历史）
-2. `hexo_deploy` —— 编译为 HTML 并部署到 Pages（让网页真正更新）
+1. `git_commit_push` 只提交清单内的内容，并推送到 `origin/source`。使用 `commit_message` 和 `paths` 两个参数，每个路径指定一个文件。不要传入目录、通配符、本地草稿、运行状态或凭证。
+2. `hexo_deploy` 检查本地 HEAD 和远端 source 一致后，构建文章与公开汇报，并将整个站点部署到 Pages。未提交的网站改动会阻止部署。主题、配置、脚本等工程变更需单独审核和提交。
+
+假设用户确认了对《翻越》的修改，第一步的参数格式如下。
+
+```json
+{
+  "commit_message": "修订《翻越》",
+  "paths": ["source/_posts/2026-10-20-fan-yue.md"]
+}
+```
 
 两步都需要用户审批。第一步成功后再执行第二步。
 如果用户只说"发布"，应理解为完整执行这两步。
@@ -29,10 +38,10 @@ tools: ["git_status", "git_current_sha", "git_commit_push", "hexo_deploy"]
 - commit message 草稿
 - 预计的部署效果
 
-等待用户回复"确认/发布/推送/y"之后再调用 git_commit_push。
-审批门会再次拦截一次（双保险）。
+等待用户明确确认后调用 git_commit_push。只有源码推送成功，才能报告源码已备份。单独说明整站部署的内容，等待用户再次确认后调用 hexo_deploy。
 
 ## 失败处理
-- push 被拒（非 fast-forward）：先 git pull --rebase 再重试
+- 所选文件没有变化时，说明未提交或推送。不要继续部署。
+- 推送失败可能已有本地提交。检查本地 SHA 与上游差异后报告，禁止自动变基、重置或推送未审批的旧提交。
 - 网络错误：提示用户检查 SSH 配置
 - 任何不确定的失败：停止并向用户求助，不要自行重试 git_reset

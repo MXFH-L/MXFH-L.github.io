@@ -1,0 +1,28 @@
+<%
+  const count = theme.latest_count || 3;
+  const latest = page.posts.limit(count).map(post => ({ ...article_entry(post), summary: reading_excerpt(post) }))
+    .concat(page.reports.slice(0, count)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, count);
+%>
+<section class="hero" aria-labelledby="site-title">
+  <picture>
+    <source media="(orientation: portrait)" width="1152" height="1728"
+            srcset="<%= url_for('media/pavilion-small.webp') %> 780w, <%= url_for('media/pavilion.webp') %> 1152w"
+            sizes="max(100vw, 67vh)">
+    <img src="<%= url_for('media/study.webp') %>" width="2200" height="1238" fetchpriority="high" alt="">
+  </picture>
+  <div class="intro wrap">
+    <h1 id="site-title"><%= config.title %></h1>
+    <p><% theme.motto.forEach(line => { %><span><%= line %></span><% }) %></p>
+  </div>
+  <a class="follow" href="#latest">最新动态
+    <svg viewBox="0 0 22 28" width="22" height="28" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M11 0v25M3 17l8 8 8-8"/></svg>
+  </a>
+</section>
+<section id="latest" tabindex="-1" class="wrap content" aria-labelledby="latest-title">
+  <div class="heading"><h2 id="latest-title">最新动态</h2></div>
+  <%- partial('rows', { entries: latest, feed: true }) %>
+  <div class="more">
+    <a class="link" href="<%= url_for('articles/') %>">全部文章</a>
+    <a class="link" href="<%= url_for('reports/') %>">全部汇报</a>
+  </div>
+</section>
