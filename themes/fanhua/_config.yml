@@ -5,10 +5,45 @@ motto:
 latest_count: 3
 profile:
   name: 邬昱源
-  paragraphs:
-    - 我在攻读光学工程博士学位，之前学过机械、计算机和经济。
-    - 遇到一个现象，我想知道它为什么会发生。动手做实验时，我还会问，换一种做法，能多看清什么，又要付出什么代价？
-    - 这里收着我的随笔和课题组汇报。
+  chapters:
+    - label: 我
+      photo: bridge
+      alt: 夜色里，我站在江边，望向灯火通明的大桥。
+      lines:
+        - 你好，我是梦醒繁花落。
+        - 爱好摄影、阅读、写作。
+    - label: 热爱
+      photo: frisbee
+      alt: 手里拿着橙色飞盘，前面是一片阳光下的草场。
+      lines:
+        - 飞盘、羽毛球、网球、跑步、骑行、滑板、K 歌。
+    - label: 求知
+      photo: library
+      alt: 蓝天下的图书馆，钟楼立在正中央。
+      lines:
+        - 曾涉足机械、计算机与经济学，
+        - 现于光学工程领域求学。
+    - label: 思辨
+      photo: glass
+      alt: 仰望弧形玻璃幕墙，三角形的窗格映着蓝天。
+      lines:
+        - 保持鲜活的人生，
+        - 需要不断构建并维持一种「耗散结构」。
+    - label: 远行
+      photo: river
+      alt: 夕阳落在两岸的高楼上，几艘船正从江面驶过。
+      lines:
+        - 用脚步丈量大地经纬，
+        - 以双眸收录人间烟火。
+    - label: 生活
+      photo: sunset
+      alt: 橙红色晚霞下，一个人倚着栏杆眺望远方。
+      lines:
+        - 去爱，去创造，
+        - 并最终一起燃烧。
   links:
+    小红书: https://www.xiaohongshu.com/user/profile/671b982a000000001b01ad55
     知乎: https://www.zhihu.com/people/51-7-40-97
     CSDN: https://blog.csdn.net/w2103108255
+    GitHub: https://github.com/MXFH-L
+  xiaohongshu: '63803024683'

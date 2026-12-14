@@ -82,7 +82,19 @@ test('real rendered pages link to existing routes, preserve posts and keep draft
   const posts = hexo.locals.get('posts');
   assert.ok(posts.length >= 8);
   posts.forEach(post => assert.ok(articles.includes('href="/' + post.path + '"'), post.title));
-  assert.match(await html(hexo,'about/'), /邬昱源/);
+  const about = await html(hexo, 'about/');
+  assert.match(about, /邬昱源/);
+  const chapters = [...about.matchAll(/data-photo="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(chapters, ['bridge', 'frisbee', 'library', 'glass', 'river', 'sunset']);
+  assert.deepEqual([...about.matchAll(/data-topic="([^"]+)"/g)].map(m => m[1]), chapters);
+  for (const file of chapters) {
+    assert.ok(routes.has('media/about/' + file + '-small.webp'));
+    assert.ok(routes.has('media/about/' + file + '.webp'));
+  }
+  assert.ok(routes.has('media/about/chapters.woff'));
+  assert.match(about, /data-topic="frisbee">热爱/);
+  assert.match(about, /xiaohongshu\.com\/user\/profile\/671b982a000000001b01ad55/);
+  assert.doesNotMatch(home, /about\.(css|js)/);
 });
 
 test('a published HTML entry appears in both views and bypasses Hexo rendering', async t => {

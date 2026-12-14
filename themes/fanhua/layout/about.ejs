@@ -1,13 +1,45 @@
-<section class="wrap profile">
-  <img src="<%= url_for('media/winter.webp') %>" alt="雪地里，一位行人从白霜覆盖的树下走过" width="940" height="627">
-  <div class="bio">
-    <h1><%= theme.profile.name %> <i lang="en"><%= config.author %></i></h1>
-    <% for (const line of theme.profile.paragraphs) { %><p><%= line %></p><% } %>
-    <div class="signature">
-      <% for (const [label, href] of Object.entries(theme.profile.links)) { %>
-        <a class="link" href="<%= href %>" target="_blank" rel="noopener noreferrer"><%= label %></a>
+<%
+  const { chapters, name } = theme.profile;
+  const pad = n => String(n).padStart(2, '0');
+%>
+<section class="wrap album" aria-label="个人介绍" aria-roledescription="摄影集">
+  <h1 class="sr-only"><%= name %> · <%= config.title %></h1>
+  <div class="frames" aria-live="polite" aria-atomic="false">
+    <% chapters.forEach(({ label, photo, alt, lines }, i) => { %>
+      <section class="frame" data-photo="<%= photo %>" aria-label="<%= label %>，第 <%= i+1 %> 张，共 <%= chapters.length %> 张">
+        <picture>
+          <source media="(max-width: 700px)" srcset="<%= url_for('media/about/' + photo + '-small.webp') %>">
+          <img src="<%= url_for('media/about/' + photo + '.webp') %>" alt="<%= alt %>"
+               fetchpriority="<%= i ? 'low' : 'high' %>" draggable="false">
+        </picture>
+        <div class="caption">
+          <span class="folio" aria-hidden="true"><%= pad(i+1) %><i></i><%= pad(chapters.length) %></span>
+          <h2><%= i ? label : name %></h2>
+          <% for (const line of lines) { %>
+            <p><% if (photo === 'frisbee') { %><% for (const item of line.split(/(?<=、)/)) { %><span><%= item %></span><% } %><% } else { %><%= line %><% } %></p>
+          <% } %>
+        </div>
+      </section>
+    <% }) %>
+    <button type="button" class="enlarge" aria-label="查看完整照片" aria-haspopup="dialog" title="查看完整照片">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/>
+      </svg>
+    </button>
+  </div>
+  <div class="chooser">
+    <button type="button" data-step="-1" aria-label="上一张"><span class="arrow"></span></button>
+    <div class="chapters" role="group" aria-label="选择词条">
+      <% for (const item of chapters) { %>
+        <button type="button" data-topic="<%= item.photo %>"><%= item.label %></button>
       <% } %>
     </div>
+    <button type="button" data-step="1" aria-label="下一张"><span class="arrow"></span></button>
   </div>
-  <p class="quote"><%= config.description %>。</p>
+  <dialog aria-label="完整照片">
+    <img alt="">
+    <button type="button" class="close-photo" aria-label="关闭照片">×</button>
+    <button type="button" data-step="-1" aria-label="上一张"><span class="arrow"></span></button>
+    <button type="button" data-step="1" aria-label="下一张"><span class="arrow"></span></button>
+  </dialog>
 </section>
