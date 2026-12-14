@@ -9,13 +9,12 @@ profile:
     - label: 我
       photo: bridge
       alt: 夜色里，我站在江边，望向灯火通明的大桥。
-      lines:
-        - 你好，我是梦醒繁花落。
-        - 爱好摄影、阅读、写作。
+      lines: []
     - label: 热爱
       photo: frisbee
       alt: 手里拿着橙色飞盘，前面是一片阳光下的草场。
       lines:
+        - 摄影、阅读、写作。
         - 飞盘、羽毛球、网球、跑步、骑行、滑板、K 歌。
     - label: 求知
       photo: library

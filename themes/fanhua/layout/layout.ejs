@@ -3,7 +3,7 @@
   const heading = page.title || page.category || page.tag || (page.archive ? '文章归档' : '');
   const title = heading ? heading + ' · ' + config.title : config.title;
   const description = page.__post ? reading_excerpt(page) : active === 'about'
-    ? theme.profile.name + ' · ' + theme.profile.chapters[0].lines.join('') : config.description;
+    ? theme.profile.name + ' · ' + heading : config.description;
 %><!doctype html>
 <html lang="<%= config.language %>">
 <head>
