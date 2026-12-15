@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="一维材料文献调研，涵盖硒与反谐振空芯光纤、五种光电器件、双壁碳纳米管的氧化纯化与内腔可达性。"><title>一维材料 · 三篇专题汇报</title>
+<style>
+:root{--ink:#122e39;--red:#bd4126;--soft:#49636a;--line:#bcccca}
+*{box-sizing:border-box}
+body{margin:0;font:400 clamp(15px,1.15vw,21px)/1.6 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:#f8f8f4}
+header,footer,.brand,.open,.top,.eyebrow,.meta{display:flex;align-items:center;justify-content:space-between}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(89%,1630px);margin:auto}
+header{height:clamp(64px,8vh,96px);border-bottom:1px solid var(--line);font-size:.94em}
+.brand{gap:.7em;font-weight:670}.brand svg{width:2.3em}
+.eyebrow{font-size:.94em;letter-spacing:.08em;color:var(--soft)}
+.top{padding:clamp(25px,6vh,74px) 0 clamp(24px,5vh,56px);align-items:end;gap:4%}
+h1,h2,p{margin:0}h1{font:650 clamp(45px,5vw,100px)/1.13 "Noto Serif SC",STSong,serif;letter-spacing:-.055em}
+.top p{width:45%;color:var(--soft);font-size:1.04em}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%}
+.story{border-top:2px solid var(--ink);padding:1em 0 1.25em;display:flex;flex-direction:column;transition:border-color .25s}
+.meta{font-size:.93em;margin-bottom:1.05em;color:var(--soft)}.number{font:500 1.14em Consolas,monospace;color:var(--red)}
+.view{display:block;width:100%;height:clamp(185px,min(27.4vh,19vw),375px);overflow:hidden;background:linear-gradient(115deg,#f2f6f3,#d9e7e8);position:relative}
+.story:nth-of-type(2) .view{background:linear-gradient(117deg,#f3f3eb,#e9e0d0)}
+.story:nth-of-type(3) .view{background:linear-gradient(125deg,#e4eeed,#d3e1de)}
+.view svg{height:100%;width:100%;display:block;overflow:visible;transform-origin:48% center;transition:transform .4s ease}
+.view text,.view .guide{display:none}
+.view svg[aria-label^="两颗"]{transform:scale(1.13)}
+.story:hover .view svg{transform:scale(1.06)}
+.story:nth-of-type(2):hover .view svg{transform:scale(1.2)}
+h2{font-size:clamp(21px,1.76vw,38px);line-height:1.32;font-weight:660;letter-spacing:-.025em;margin:.8em 0 .44em}
+.story p{color:var(--soft);font-size:.99em;margin:0 0 1em}
+.open{padding-top:.7em;margin-top:auto;color:#106d6a;font-weight:600;font-size:.94em}
+.open svg{width:1.55em;transition:transform .24s}
+.story:hover .open,.story:hover h2{color:var(--red)}.story:hover{border-color:var(--red)}.story:hover .open svg{transform:translateX(.24em)}
+footer{border-top:1px solid var(--line);font-size:.87em;color:var(--soft);gap:1em;padding:1.35em 0 2em;margin-top:1.4em}
+footer a{color:#126c67}footer a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:900px){#gallery{display:block}.story{margin-bottom:1.6em}.view{height:270px}.top{align-items:start;flex-direction:column;gap:1.1em}.top p{width:100%;max-width:38em}h2{font-size:1.5em}.eyebrow{font-size:.83em}footer{align-items:start;flex-direction:column}.wrap{max-width:650px}.story br{display:none}}
+@media(max-width:480px){.view{height:208px}.brand{gap:.4em}header{font-size:.92em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header a.eyebrow{display:inline-block;color:#145b60}header a.eyebrow:hover,footer a:hover{text-decoration:underline}</style>
+<body><div class="wrap"><header><a class="brand" href="/" aria-label="返回梦醒繁花落首页"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M6 23L17 10L29 23L40 10M6 29L17 16L29 29L40 16" stroke="#183a46" fill="none" stroke-width="2.6"/><g fill="#bc4023"><circle cx="6" cy="23" r="4.3"/><circle cx="17" cy="10" r="4.3"/><circle cx="29" cy="23" r="4.3"/><circle cx="40" cy="10" r="4.3"/></g></svg>一维材料</a><a class="eyebrow" href="/reports/">返回全部汇报 ↗</a></header>
+<main><div class="top"><h1>一维材料</h1><p>硒链怎样进入光纤？哪些链状材料适合做光电器件？怎样确认客体进入了碳管内腔？</p></div><div id="gallery"></div></main>
+<footer><span>进入汇报后，按 F 全屏，按 M 打开目录，按 S 查看文献。</span><span>投屏备份　<a href="assets/fiber.pdf">光纤</a>　<a href="assets/devices.pdf">器件</a>　<a href="assets/dwcnt.pdf">双壁碳管</a></span></footer></div>
+
+<template id="topics">
+<script data-topic="fiber" src="assets/fiber.js"></script>
+<script data-topic="devices" src="assets/devices.js"></script>
+<script data-topic="dwcnt" src="assets/dwcnt.js"></script>
+</template>
+<script>
+function renderCatalog(){
+
+const $=id=>document.getElementById(id), ink='#132f3c',soft='#4b676f',red='#c44324',sea='#087875',neutral='#6e8390',pale='#e6edeb',wh='#f8f8f4',pi=Math.PI
+const A=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),fmt=n=>String(n).padStart(2,'0'),W=window
+const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`,arrow=icon('M4 12h16m-7-7 7 7-7 7'),book=icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14')
+const svg=(w,h,s,alt='结构示意')=>`<svg role="img" aria-label="${alt}" viewBox="0 0 ${w} ${h}">${s}</svg>`,g=(transform,s,extra='')=>`<g transform="${transform}" ${extra}>${s}</g>`,cir=(x,y,r,c='none',s='none',z=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${z}"/>`,el=(x,y,r,v,c,s='none',z=1)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${v}" fill="${c}" stroke="${s}" stroke-width="${z}"/>`,path=(d,s='none',w=1,f='none',ext='')=>`<path d="${d}" stroke="${s}" stroke-width="${w}" fill="${f}" ${ext}/>`,line=(x,y,u,v,c=soft,w=1,d='')=>path(`M${x} ${y}L${u} ${v}`,c,w,'none',d?`stroke-dasharray="${d}"`:''),label=(x,y,t,c=ink,size=21,align='middle',b=500)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${align}" fill="${c}" font-weight="${b}">${t}</text>`,rect=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,grad=(id,arr,mode=0)=>`<linearGradient id="${id}" x2="${mode===1?'100%':mode===2?'85%':'0'}" y2="${mode===1?'0':'100%'}">${arr.map((c,i)=>`<stop offset="${i/(arr.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`,url=id=>`url(#${id})`
+const axis=(x,y,u,v,c=ink,w=2)=>line(x,y,u,v,c,w)+g(`translate(${u} ${v}) rotate(${Math.atan2(v-y,u-x)*180/pi})`,path('M0 0L-11 -4.5V4.5Z','none',0,c))
+const ring=(n,k=0)=>A(6,i=>g(`rotate(${60*i+k})`,n(i)))
+function cover(){
+let defs=grad('shell',['#58737c','#ebf3f5','#fdfefe','#c4d7db','#b6cbd0','#708995','#e2edee','#496879','#203f50','#72909f','#ced9db','#526a77'])+grad('rim',['#819aa7','#eef6f7','#a2bbc4','#f3f7fa','#557383','#bacbcf','#fff','#778f9b'],2)+grad('inside',['#b8d3de','#6c929f','#284655','#0c2836','#0a2431','#254654','#6b92a4','#d7e8eb','#557585'])+grad('end',['#153745','#547783','#224556','#6b8791'],2)+grad('tube',['#374e5a','#f7fbfb','#c2dce1','#effafb','#a9c4cd','#7195a0','#345466','#aac1c9','#26424f'])+grad('rim2',['#ffffff','#b7cdd4','#f5ffff','#95afb9','#effafb','#859da4'],1)+grad('film',['#e96635','#fcad76','#ba351c','#fb8052','#903320','#f2a081','#c43c23'],2)+grad('film2',['#812e1b','#f88353','#ffa86d','#c24422','#88301c','#d85a33','#ffb589','#983b1c','#64291b'])+grad('air',['#567984','#163444','#081e2b','#122f3c','#48717c'],2)
+let k=.726,front=(x,y,r,fill,stroke='none',w=1)=>el(x,y,r*k,r,fill,stroke,w)
+let wall=(x,y,r,len,fill,opacity=1)=>path(`M${x} ${y-r}h${len}v${2*r}h${-len}a${k*r} ${r} 0 0 1 0 ${-2*r}Z`,'none',0,fill,`opacity="${opacity}"`)
+let body=wall(0,0,287,1040,url('shell'))+A(21,i=>{let y=[-281,-270,-267,-253,-240,-210,-188,-177,-149,-121,-107,-105,-26,55,129,159,170,193,252,262,277][i];return line(k*Math.sqrt(287**2-y**2),y,990,y,'#fff',i%4==1?3:.85)+''})
+let scene=front(0,0,287,url('rim'),'#5b7784',1.2)+front(0,0,284,'none','#faffff',1.2)+front(0,0,263,url('inside'),'#e5f0f0',4)
+let tubes=''
+for(let [i,a] of [210,150,270,90,330,30].entries()){
+ let x=188*k*Math.cos(a*pi/180),y=188*Math.sin(a*pi/180)
+ let sh=wall(0,0,74,610,url('tube'))+front(0,0,74,url('rim2'),'#e3ebee',1.4)+front(0,0,67.4,url('film'),'#9f411f',.65)+front(0,0,62.5,url('film2'),'#ffb795',1.1)+`<clipPath id="cap${i}">${front(0,0,62,'#fff')}</clipPath>`+`<g clip-path="url(#cap${i})">`+front(15,0,60,url('air'))+front(38,0,63,url('inside'))+front(49,0,61,url('air'))+`</g>`+front(0,0,70.7,'none','#fff',1.1)
+ tubes+=g(`translate(${x} ${y})`,sh)
+}
+let guide=path('M347 514L468 617H639','#536c73',1.5)+cir(347,514,5,red,'#fff',2)+label(639,648,'毛细管内壁 · 硒膜',ink,22,'end',570)+label(639,678,'结构示意，膜厚放大',soft,17,'end')
+return svg(820,755,`<defs>${defs}<filter id="dif" x="-60%" y="-100%" width="230%" height="380%"><feGaussianBlur stdDeviation="28"/></filter></defs>`+`<g filter="url(#dif)" opacity=".23">${el(318,687,217,22,'#2d505a')}</g>`+g('translate(292 385) rotate(-30)',body+scene+`<clipPath id="jack">${front(0,0,262,'white')}</clipPath><g clip-path="url(#jack)">`+front(65,0,247,url('end'))+tubes+`</g>`+front(0,0,263,'none','#f7fbfc',1.1))+'<g class="guide">'+guide+'</g>','六管反谐振空芯光纤剖视，红色为管腔内侧硒膜，厚度放大')
+}
+const defs=`<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><radialGradient id="atom" cx=".34" cy=".23" r=".79"><stop stop-color="#fff1da"/><stop offset=".14" stop-color="#ffb184"/><stop offset=".38" stop-color="#eb6136"/><stop offset=".81" stop-color="#a32b16"/><stop offset=".95" stop-color="#702112"/><stop offset="1" stop-color="#b64e2e"/></radialGradient>${grad('glass',['#83a8b3','#e6f4f6','#c5dce3','#64939f'])}${grad('aqua',['#125366','#287b89','#0a414e'])}${grad('fog',['#a9cdd7','#f3f8f8','#cddee1'])}${grad('heat',['#d44a25','#ee9861','#d4c6a1','#99c1c3','#68a6ba'],1)}</defs></svg>`
+function atoms(n,len,r,phase=0,spread=1){
+const nodes=Array.from({length:n},(_,i)=>{let a=i*2*pi/3+phase;return [i*len/(n-1),Math.cos(a)*r*spread,Math.sin(a)*r]})
+let objs=[]
+nodes.forEach(([x,y,z],i)=>{if(i){let [u,v,d]=nodes[i-1];objs.push([(d+z)/2-2*r,line(x,y,u,v,'#732b1d',r*.59)+line(x,y-1,u,v-1,'#ee8454',r*.32)])}
+objs.push([z,cir(x,y,r*(.61+.082*z/r),url('atom'))])})
+return objs.sort((a,b)=>a[0]-b[0]).map(o=>o[1]).join('')
+}
+
+function deviceArt(){
+const top=(x,y,w,h,depth,colors)=>g(`translate(${x} ${y})`,rect(0,0,w,h,colors[0])+path(`M0 ${h}l${depth} ${depth}h${w}l${-depth} ${-depth}z`,'none',0,colors[1])+path(`M${w} 0l${depth} ${depth}v${h}l${-depth} ${-depth}z`,'none',0,colors[2]))
+const au=[url('gold'),'#986329','#b78649'],si=[url('sil'),'#113543','#316172']
+let base=top(0,0,480,420,51,si)+top(-4,-4,480,420,5,['#c8dfde','#839e9b','#a6baaf'])
+let circuit=A(14,i=>{let u=9+i*33;return path(`M${u} 0V32L${160+i*12} 113V164M${u} 418V383L${60+i*24} 300V260`,'#648989',2)+rect(u-5,0,10,33,url('gold'))+rect(u-5,383,10,33,url('gold'))})+A(7,i=>rect(10,86+i*34,450,5,'#6d8c90'))
+let body=top(40,106,372,168,17,si)+A(8,i=>g(`translate(93 ${114+i*20})`,line(0,0,267,0,'#f77e53',6)+A(15,j=>cir(10+17*j,0,8.3,url('atom')))))
+let cont=top(-14,82,122,179,22,au)+top(324,82,122,179,22,au)
+return svg(820,740,`<defs>${grad('gold',['#a7743f','#e5be7c','#ffe9b8','#f0cc8c','#b37d42'],2)+grad('sil',['#183848','#396771','#276273','#0b303f'],2)}<filter id="sd" x="-100%" y="-100%" width="300%" height="350%"><feGaussianBlur stdDeviation="22"/></filter></defs><g filter="url(#sd)" opacity=".28">${el(383,563,289,50,'#183e45')}</g>`+g('matrix(0.92 .42 -.79 .53 345 100)',base+circuit+body+cont)+'<g class="guide">'+path('M430 319L546 176H707',soft,1.6)+cir(430,319,6,red,'#fff',2)+label(706,159,'定向原子链',ink,22,'end')+label(634,670,'电极与链束示意',soft,18,'end')+'</g>','两颗金色电极连接的定向链束示意')
+}
+function tubeArt(){
+const body=(r,count,m,id)=>{
+let side=2*pi*r/count/Math.sqrt(3),k=.62
+const pt=(z,q)=>[z+Math.cos(q)*r*k,Math.sin(q)*r]
+let net=''
+for(let i=0;i<(id==='carbonInner'?10:Math.ceil(1080/side/1.5));i++){
+ for(let j=0;j<count;j++){
+ let a=(j+(i%2)*.5)*2*pi/count-pi/2,b=a+pi/count,z=i*1.5*side,l=pt(z,a),v=pt(z+.5*side,b),u=pt(z+.5*side,a-pi/count)
+ let front=Math.cos(a)<0,col=front?m:'#99b2b8'
+ let opacity=front?.86:.24
+ net+=`<g opacity="${opacity}">`+path(`M${u.join(' ')}L${l.join(' ')}L${v.join(' ')}h${side}`,col,front?3:2)+cir(...l,front?4:2.5,col)+cir(...v,front?4:2.5,col)+'</g>'
+ }}
+let shell=path(`M0 ${-r}h1150v${2*r}H0a${r*k} ${r} 0 0 1 0 ${-2*r}Z`,'none',0,url(id),'opacity=".78"')
+return shell+net+el(0,0,r*k,r,url('dim'),m,4)+el(0,0,r*k-6,r-6,'none','#aabdc2',1.4)+A(count*2,j=>cir(...pt(0,pi*j/count),4.1,m))
+}
+let def=grad('outer',['#466974','#e0edeb','#f0f6f4','#abc3c9','#44626d','#234655'])+grad('carbonInner',['#37595f','#b3dfd9','#d4eeec','#507d82','#204257'])+grad('dim',['#42646b','#153543','#081e2b','#0f3039','#466269'],2)
+let dx=112
+return svg(820,740,'<defs>'+def+'</defs>'+g('translate(352 356) rotate(-28)',body(232,28,'#294b58','outer')+g(`translate(${-dx} 0)`,body(149,18,'#0e7677','carbonInner'),'clip-path="url(#innerClip)"')+`<defs><clipPath id="innerClip">${path('M-155 -158H216 Q288 0 216 158H-155Z','none',0,'white')}</clipPath></defs>`)+ '<g class="guide">'+path('M192 406L322 640H633',red,2)+cir(192,406,6,red,'white',2)+label(629,627,'中央管腔',red,23,'end')+label(629,676,'同轴双壁结构示意',soft,18,'end')+'</g>','同轴双层管壁与中央管腔')
+}
+function seriesCover(k,title,subtext,msg,buttons,kind){
+return `<div class="cover" data-enter><div class="kicker">${k}</div><h1>${title}<span>${subtext}</span></h1><p>${msg}</p><div class="controls">${buttons}</div></div>${art(kind==='device'?deviceArt():tubeArt(),'','heroArt')}`
+}
+
+
+const names=["?topic=fiber","?topic=devices","?topic=dwcnt"],titles=["一维链状材料与空芯光纤的集成","从一维链状材料的性质到五种光电器件","DWCNT 氧化纯化与内腔可达性"]
+const intros=['微米孔道为什么更适合内壁成膜？用薄壁光谱对比硒膜厚度与链轴取向的影响。','从边界态、铁电极化到手性增益，比较五种器件的工作原理与关键判据。','对照七组处理条件和十三张显微图，分清管端开口、整体负载与管腔可达性。']
+const headings=['一维链状材料与<br>空芯光纤的集成','从一维链状材料的性质<br>到五种光电器件','DWCNT 氧化纯化<br>与内腔可达性']
+const pics=[cover(),deviceArt(),tubeArt()]
+$('gallery').innerHTML=defs+names.map((nm,i)=>`<a class="story" href="${nm}" aria-label="${titles[i]}"><div class="meta"><span><span class="number">0${i+1}</span>　${['光纤集成','光电器件','管腔填充'][i]}</span><span>${[19,13,11][i]} 页</span></div><div class="view">${pics[i]}</div><h2>${headings[i]}</h2><p>${intros[i]}</p><div class="open">进入汇报${arrow}</div></a>`).join('')
+
+}
+const selectedTopic = new URLSearchParams(location.search).get('topic')
+const deckSource = Array.from(document.getElementById('topics').content.querySelectorAll('script')).find(el=>el.dataset.topic===selectedTopic)
+if (deckSource) {
+ const el=document.createElement('script')
+ el.src=deckSource.src
+ el.onerror=()=>{renderCatalog();document.querySelector('.top p').textContent='专题加载失败。请检查网络，重新打开专题，或在页底查看投屏备份。'}
+ document.body.append(el)
+} else {
+ renderCatalog()
+}
+</script></body></html>
