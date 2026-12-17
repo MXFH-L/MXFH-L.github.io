@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="一维链状材料的三项光学研究提案，讨论碲薄膜链轴取向、限域硒链手性与铜卤链激发态成键。">
+<title>光与一维原子链的三个研究方向</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f8f8f4;--ink:#0d2b39;--sub:#405b62;--rule:#bccdc9;--jade:#00756f;--warm:#b4411b;--dark:#071e2b;--font:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif}
+body.night{--paper:var(--dark);--ink:#f6fbfa;--sub:#bad4d7;--rule:#33515a;--jade:#6ee2cf;--warm:#ffb66c;color-scheme:dark}
+*{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button,a,input[type=range]{cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0;line-height:1.4;min-height:2.2em;transition:color .18s,background-color .18s,transform .18s;white-space:nowrap}
+button:hover:not(:disabled),a:hover{color:var(--warm)}
+button:active:not(:disabled){transform:scale(.975)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #db7122;outline-offset:4px}
+strong,b{font-weight:670}i,em{font-style:normal;color:var(--jade)}em{color:var(--warm)}
+svg,canvas{display:block;width:100%;font-family:var(--font)}
+h1,h2,h3,p{margin:0;text-wrap:pretty}sub,sup{font-size:68%;line-height:0}
+#frame{margin:auto;width:min(100vw,177.78dvh);height:100dvh;container-type:inline-size;display:flex;flex-direction:column;--pad:5.4cqw}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex:none;padding:0 var(--pad);background:var(--paper);gap:1.3cqw;font-size:1.15cqw}
+header{height:5cqw;border-bottom:1px solid var(--rule)}
+footer{height:4.7cqw;position:relative;border-top:1px solid var(--rule)}
+#bar{position:absolute;bottom:100%;height:3px;left:0;background:var(--jade);transition:width .3s}
+nav,.bar,.tools,.home,.round,.flip,.menu,.trigger,.btnline{display:flex;align-items:center}
+.home{font-size:1.07em;gap:.74em;letter-spacing:.025em;font-weight:620}.home svg{width:2.05em;color:var(--jade)}
+nav{gap:2.45cqw;height:100%}nav button{height:100%;position:relative;color:var(--sub);letter-spacing:.015em}
+nav button[aria-current]{font-weight:650;color:var(--jade)}nav button[aria-current]:after{content:'';height:3px;width:100%;position:absolute;left:0;bottom:-1px;background:currentColor}
+.tools,.flip,.bar{gap:1cqw}.flip button,.tools button{height:2.85cqw;min-height:0}.tools svg,.bar svg{width:1.25em}
+.menu,.trigger{gap:.45em}.round{width:2.85cqw;justify-content:center;border-radius:50%}
+.flip .round{border:1px solid var(--rule)}.round:hover{background:color-mix(in srgb,var(--jade) 10%,transparent)}
+.flip .round:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.flip .round:last-child:hover:not(:disabled){background:var(--jade);border-color:var(--jade);color:var(--paper)}
+.round svg{width:1.25em}.num{letter-spacing:.05em;color:var(--sub);font-size:1.02em;white-space:nowrap}.num b{color:var(--ink)}
+.bar{color:var(--sub);min-width:0}.trigger{color:var(--ink)}#footref{font-size:.92em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+#footref:not(:empty){border-left:1px solid var(--rule);padding-left:1.25cqw}
+main{flex:auto;position:relative;min-height:0;isolation:isolate}
+section{height:100%;display:none;position:relative;padding:2.35cqw var(--pad) 1.85cqw;flex-direction:column;font-size:1.56cqw;line-height:1.62}
+section.active{display:flex}
+@keyframes show{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{font-size:3.05cqw;font-weight:710;line-height:1.37;letter-spacing:-.026em}
+.lead{font-size:1.57cqw;color:var(--sub);margin:.68cqw 0 0;line-height:1.6}
+.stage{display:flex;flex-direction:column;flex:1;justify-content:center;min-height:0;margin:1.9cqw 0 0;gap:1.5cqw}
+.split{display:grid;grid-template-columns:1.43fr 1fr;align-items:center;gap:4.5cqw}
+.split>*{min-width:0}.split.left{grid-template-columns:1fr 1.42fr}
+.story{display:flex;flex-direction:column;gap:1.5cqw}
+.story p,.twins p,.trip p,.summary p{font-size:1.47cqw;line-height:1.67;color:var(--sub)}
+.story strong,.twins strong{color:var(--ink)}
+h3{font-size:1.79cqw;line-height:1.45;font-weight:660;margin-bottom:.46cqw;letter-spacing:-.01em}
+.minor{font-size:1.19cqw;line-height:1.5;color:var(--sub)}
+.verdict{font-weight:560;font-size:1.5cqw;line-height:1.55;padding-top:1.05cqw;margin-top:1.35cqw;border-top:1px solid var(--rule)}
+.verdict b,.story h3 i,.mini-label{color:var(--jade);font-weight:660}.verdict b{padding-right:1.2em}
+.mini-label{font-size:1.15cqw;letter-spacing:.05em}.formula{font-size:2.2cqw;font-weight:520;letter-spacing:.012em;line-height:1.46}
+.key{color:var(--jade);font-weight:650}
+.hero{justify-content:center}.coverwords{z-index:1;position:relative;width:54%}
+.hero canvas{position:absolute;right:.5%;height:100%;width:54%;top:0;pointer-events:none;filter:saturate(1.35) contrast(1.1) brightness(.78)}
+.hero:before{content:"";position:absolute;right:0;top:4%;width:56%;height:88%;border-radius:49%;background:radial-gradient(ellipse at center,rgba(0,117,111,.15) 0%,rgba(0,117,111,.105) 59%,rgba(0,117,111,0) 100%)}
+.hero .coverwords{z-index:1}.hero canvas{z-index:0}
+.hero h1{font-size:5.85cqw;letter-spacing:-.045em;line-height:1.22;font-weight:740;white-space:nowrap}
+.hero .sup{font-size:1.32cqw;letter-spacing:.16em;color:var(--jade);margin-bottom:2.4cqw;font-weight:600}
+.hero .intro{font-size:1.93cqw;line-height:1.6;margin-top:2.4cqw;color:var(--sub)}.date{display:block;font-size:1.22cqw;font-style:italic;color:var(--sub);margin-top:3.5cqw}
+.agenda{gap:0;margin-top:1.35cqw}
+.topic{display:grid;grid-template-columns:10% 14% 1fr 5%;gap:1.3cqw;align-items:center;text-align:left;white-space:normal;min-height:0;height:32%;border-bottom:1px solid var(--rule)}
+.topic:last-child{border-bottom:0}.topic .ix{font-size:3.4cqw;color:var(--jade);font-weight:330;letter-spacing:-.04em}
+.topic .name{display:block;font-size:2.08cqw;font-weight:600;margin:0 0 .42cqw;line-height:1.35}.topic small{color:var(--sub);font-size:1.42cqw}
+.topic .symbol{width:2.2cqw;justify-self:end}.topic svg.mark{max-width:10.5cqw}
+.btnline{gap:.65cqw;flex-wrap:wrap}.btnline button,.alt{font-size:1.24cqw;min-height:2.7cqw;padding:.32cqw 1.05cqw;border:1px solid var(--rule);border-radius:.52cqw;font-weight:520}
+.btnline button[aria-pressed=true],button.alt[aria-pressed=true]{color:var(--paper);background:var(--jade);border-color:var(--jade)}
+.btnline button:hover:not([aria-pressed=true]),.alt:hover:not([aria-pressed=true]){border-color:var(--warm)}
+.selector,.range-line,.mathrow{display:flex;justify-content:space-between;align-items:center;gap:1.3cqw;flex-wrap:wrap}
+.range-line{gap:.8cqw;font-size:1.34cqw;font-weight:560}.range-line input{flex:1;min-width:8cqw;height:2.5cqw;accent-color:var(--jade);margin:0 .35cqw}
+output{color:var(--jade);font-weight:640;font-variant-numeric:tabular-nums}
+#axisFigure{display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw}
+#axisFigure h3{font-weight:600;font-size:1.56cqw}.field{min-width:0}
+#axisFigure .field>div{line-height:1.38;font-size:1.24cqw;color:var(--sub);margin-top:.56cqw}.field svg{background:#edf2f0;border-radius:.5cqw}
+.twins,.trip{display:grid;grid-template-columns:repeat(2,1fr);gap:4.5cqw;align-items:start}
+.twins article+article{position:relative}.twins article+article:before{content:'';position:absolute;left:-2.25cqw;top:0;bottom:0;width:1px;background:var(--rule)}
+.twins svg{margin:.42cqw 0 .85cqw}.twins h3 span{float:right;font-size:1.15cqw;color:var(--jade);font-weight:550;padding-top:.3cqw}
+.big{font-size:3.15cqw;line-height:1.2;color:var(--jade);letter-spacing:-.04em}.big small{font-size:.62em;letter-spacing:0}
+.plot{display:flex;flex-direction:column;gap:.88cqw;min-width:0}
+#seModel{width:100%;aspect-ratio:2.25;min-height:0}
+.trip{grid-template-columns:repeat(3,1fr);gap:3.4cqw}.trip svg{margin:1.25cqw 0}
+.trip article{min-width:0}.trip .note{font-size:1.25cqw;color:var(--sub);line-height:1.58}
+.testgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3.1cqw}
+.testgrid h3,.summary h3{margin-bottom:.9cqw}
+.testgrid p{font-size:1.45cqw;color:var(--sub)}
+.testgrid .n{font-size:1.22cqw;color:var(--jade);font-weight:660;display:block;padding:0 0 .8cqw;margin-bottom:.78cqw;border-bottom:2px solid var(--jade)}
+.memo{display:grid;grid-template-columns:1fr 1.26fr;align-items:center;gap:3cqw;padding:1.3cqw 1.8cqw;background:#e7f1ed;border-left:.3cqw solid var(--jade)}
+.memo p{font-size:1.36cqw;line-height:1.64}
+body.night .memo{color:#102b36}
+body.night .memo p{color:#405b62}
+body.night .memo .formula{color:#00756f}
+#seTest .stage{gap:2.8cqw}
+#molrow h3{margin:0 0 .28cqw}.candidate{font-size:1.16cqw;letter-spacing:.07em;color:var(--jade);font-weight:620}
+#molrow svg{margin:.1cqw auto .65cqw;width:95%}
+.deadline{border-left:1px solid var(--rule);padding-left:2.6cqw;gap:1.45cqw}
+#timing .stage{gap:3cqw;grid-template-columns:1.65fr 1fr}
+#timing .story{gap:1.34cqw}
+#timing h3{font-size:1.58cqw;margin-bottom:.14cqw}
+#timing .formula{font-size:1.8cqw}
+.summary{display:grid;grid-template-columns:1fr 1.3fr 1.13fr;grid-template-rows:auto repeat(3,auto);column-gap:2.7cqw;margin:auto 0;row-gap:0}
+.summary>*{border-bottom:1px solid var(--rule);display:flex;align-items:center;padding:1.5cqw 0}
+.summary b{font-size:1.8cqw;font-weight:600;color:var(--ink)}
+.summary strong{font-size:1.27cqw;letter-spacing:.04em;color:var(--jade);font-weight:580;padding:.8cqw 0}
+.summary p{color:var(--ink);font-size:1.48cqw}.summary p:nth-child(3n+3){color:var(--sub)}
+.nojs{margin:2rem}
+dialog{position:fixed;inset:0 0 0 auto;margin:0;border:none;width:min(600px,95vw);height:100dvh;max-height:none;max-width:none;overflow-y:auto;padding:0 34px 38px;background:#f8f8f4;color:#0d2b39;box-shadow:-6px 0 35px #00192425;color-scheme:light}
+dialog::backdrop{background:#061c2a99}
+dialog .dh{display:flex;position:sticky;top:0;background:inherit;align-items:center;justify-content:space-between;padding:22px 0 17px;border-bottom:1px solid #bfceca;gap:15px;z-index:2}
+dialog h2{font-size:24px}dialog h3{font-size:18px;line-height:1.55;margin:25px 0 9px}
+dialog p,dialog li{font-size:16px;line-height:1.84;color:#33545c}dialog li{margin-bottom:9px}
+dialog .round{width:42px;height:42px;min-height:42px}dialog a{color:#076961;overflow-wrap:anywhere;line-height:1.6;text-underline-offset:3px}
+dialog ol{padding-left:23px}dialog .page{display:grid;grid-template-columns:36px 1fr;gap:7px;width:100%;border-bottom:1px solid #cfdbd7;white-space:normal;text-align:left;align-items:center;padding:12px 0;min-height:50px;font-size:16px}
+dialog .page b{font-weight:540;color:#00756f}dialog .page[aria-current]{font-weight:650;color:#ad3c18}dialog .shortcuts{margin-top:20px;font-size:14px}
+@media(min-aspect-ratio:2/1){#frame{border-left:1px solid var(--rule);border-right:1px solid var(--rule)}}
+@media(max-aspect-ratio:6/5),(max-width:760px) and (orientation:portrait){
+#frame{width:100vw;--pad:5.1vw}
+header,footer{font-size:15px;height:60px;gap:6px}.tools,.flip,.bar{gap:9px}.flip .round,.tools .round{width:40px;height:40px}.menu,.trigger{min-height:44px!important}.home{font-size:15px}.home svg{width:1.7em}nav,#footref{display:none}.num{font-size:14px}
+section{padding:24px var(--pad) 28px;overflow-y:auto;font-size:17px;overscroll-behavior:contain;line-height:1.62}
+main{min-height:0}.stage{min-height:auto;flex:none;gap:24px;justify-content:flex-start;margin:23px 0 0}
+h2{font-size:clamp(25px,5.2vw,39px);text-wrap:balance}h3{font-size:20px;margin-bottom:5px}.lead{font-size:17px;margin-top:11px}
+.split,.split.left,#timing .stage,.memo{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+.story{gap:18px}.story p,.twins p,.trip p,.summary p,.verdict,.memo p,.testgrid p,.topic small{font-size:16px}
+.verdict{padding-top:14px;margin-top:24px}.verdict b{display:block;margin-bottom:4px}
+.hero{justify-content:flex-start;padding-top:5vh;gap:16px}.coverwords{width:100%}.hero h1{font-size:clamp(42px,11.1vw,75px)}.hero .sup,.date{font-size:14px}.hero .sup{margin-bottom:17px}.date{margin-top:16px}.hero .intro{font-size:19px;margin-top:15px}.hero canvas{width:100%;position:relative;right:auto;height:auto;aspect-ratio:1.28;min-height:200px;max-height:48vh;flex:none}.hero:before{top:43%;right:0;width:100%;height:47%}
+.agenda{gap:0}.topic{grid-template-columns:34px 1fr;gap:9px;padding:17px 0;height:auto}.topic .ix{font-size:23px;align-self:start}.topic .mark,.topic .symbol{display:none}.topic .name{font-size:19px;line-height:1.5;margin-bottom:7px}
+.btnline{gap:6px}.btnline button,.alt{font-size:14px;min-height:43px;padding:6px 10px;border-radius:7px}
+.range-line,.selector,.mathrow{font-size:15px;gap:12px}.range-line input{height:35px;min-width:105px}
+#axisFigure{gap:2.5vw}#axisFigure h3{font-size:14px;white-space:nowrap}#axisFigure .field>div{font-size:13px;margin-top:6px}.plot{gap:10px}
+.twins,.trip,.testgrid{grid-template-columns:1fr;gap:28px}.twins svg{margin:12px 0}.twins article+article:before{display:none}
+.twins h3 span,.minor,.mini-label,.trip .note,.testgrid .n,.candidate{font-size:14px}.big{font-size:35px}
+.trip svg,#molrow svg{max-width:380px;margin:10px auto}.memo{padding:16px;gap:10px}.formula,#timing .formula{font-size:22px}.deadline{padding:0;border:none;gap:18px}
+#seTest .stage,#timing .stage{gap:23px}#timing .story{gap:16px}#timing h3{font-size:18px}.summary{display:block;margin-top:16px}
+.summary>*{border:0;padding:2px 0}.summary strong{display:none}.summary b{font-size:19px;margin-top:19px;color:var(--jade)}.summary p:nth-child(3n+3){padding-bottom:15px;border-bottom:1px solid var(--rule)}
+dialog{padding:0 20px 28px}
+}
+@media(max-width:360px){.home svg,.bar svg{display:none}.tools,.flip{gap:5px}header,footer{font-size:14px}#axisFigure h3{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{size:13.33333in 7.5in;margin:0}
+@media print{body,body.night,section{color-scheme:light;--ink:#0d2b39;--sub:#405b62;--rule:#bccdc9;--jade:#00756f;--warm:#b4411b;--paper:#f8f8f4;background:var(--paper);color:var(--ink);overflow:visible;print-color-adjust:exact}
+#frame,main{width:100%;height:auto;display:block}section,section.active{display:flex;height:56.25cqw;break-after:page;padding:4cqw var(--pad);animation:none}
+section:last-child{break-after:auto}header,footer,dialog{display:none!important}.hero{background:#071e2b;--ink:#f6fbfa;--jade:#6ee2cf;--sub:#bad4d7;color:var(--ink)}
+section:after{content:attr(data-print);position:absolute;bottom:1.2cqw;left:var(--pad);font-size:1cqw;color:var(--sub)}
+}
+</style>
+</head>
+<body>
+<div id="frame">
+<header>
+<button class="home" data-goto="1" aria-label="返回封面"><svg viewBox="0 0 42 34" fill="none" aria-hidden="true"><path d="M1 17C9-5 16 1 21 17S34 39 41 17M1 17C9 39 16 33 21 17S34-5 41 17" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="3" cy="17" r="2.8"/><circle cx="21" cy="17" r="3.5"/><circle cx="39" cy="17" r="2.8"/></g></svg>一维材料光学</button>
+<nav aria-label="章节"><button data-goto="2">研究问题</button><button data-goto="3">链轴取向</button><button data-goto="6">螺旋手性</button><button data-goto="9">局域成键</button></nav>
+<div class="tools"><button class="menu" id="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>目录</button><button id="full" class="round" title="全屏 F" aria-label="切换全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+</header>
+<main>
+<section class="hero active" data-name="光如何调控一维原子链？">
+<div class="coverwords"><div class="sup">光学工程研究方向汇报</div><h1>光如何调控<br>一维原子链？</h1>
+<p class="intro">从链轴取向、螺旋手性到局域成键</p>
+<span class="date">2026 年 12 月 17 日</span></div>
+<canvas id="hero" role="img" aria-label="光场与一条螺旋原子链交织的概念示意"></canvas>
+</section>
+
+<section>
+<h2>一维成键让哪些结构可以受光调控？</h2>
+<p class="lead">链状材料的强键沿一个方向延伸。链的排列方式、扭转方向和局部原子连接，分别对应三个可检验的问题。</p>
+<div class="stage agenda">
+<button class="topic" data-goto="3"><span class="ix">01</span><svg id="mini1" class="mark" viewBox="0 0 160 94" aria-hidden="true"></svg><span><span class="name">光写入原子链取向，原子链重构光场</span><small>能否用线偏振光排列碲晶粒，让一片等厚薄膜改变出射光的波前？</small></span><span class="symbol"></span></button>
+<button class="topic" data-goto="6"><span class="ix">02</span><svg id="mini2" class="mark" viewBox="0 0 160 94" aria-hidden="true"></svg><span><span class="name">圆偏振光能否选择限域硒链的螺旋手性？</span><small>在管径相近的碳纳米管里，改变光的旋向会改变左右手硒链的比例吗？</small></span><span class="symbol"></span></button>
+<button class="topic" data-goto="9"><span class="ix">03</span><svg id="mini3" class="mark" viewBox="0 0 160 94" aria-hidden="true"></svg><span><span class="name">飞秒光场操纵原子链的局域成键</span><small>能否同步驱动铜卤链振动，再选择激发时刻，改变相邻铜原子的成键路径？</small></span><span class="symbol"></span></button>
+</div></section>
+
+<section>
+<h2>光写入原子链取向，原子链重构光场</h2>
+<p class="lead">先用线偏振光写入碲（Te）薄膜的晶轴方向。再用圆偏振光读出，观察旋向翻转的那部分光获得了什么相位。</p>
+<div class="stage">
+<div class="selector"><div class="btnline" id="fields" aria-label="写入图案"><button data-id="0">均匀取向</button><button data-id="1" aria-pressed="true">周期旋转</button><button data-id="2">涡旋图案</button></div><button id="hand" class="alt" aria-pressed="false">翻转读出光旋向</button></div>
+<div id="axisFigure">
+<div class="field"><h3>写入光的偏振角 α</h3><svg id="field0" role="img" aria-label="局部线偏振电场的轴方位分布"></svg><div>蓝线表示各位置的电场振动方向</div></div>
+<div class="field"><h3>Te 链轴方位 θ</h3><svg id="field1" role="img" aria-label="按碲薄膜的理想取向关系计算的链轴"></svg><div>优选链轴垂直于电场，θ ≈ α + 90°</div></div>
+<div class="field"><h3>转换光的几何相位 φ</h3><svg id="field2" role="img" aria-label="相位角以向右为零，逆时针为正"></svg><div id="signFormula">φ = +2θ，向右为零相位</div></div>
+</div>
+<div class="mathrow"><span class="minor">理想模型，忽略公共相位与振幅差异</span><b id="phaseVerdict" class="key" aria-live="polite"></b></div></div>
+</section>
+
+<section>
+<h2>碲薄膜的链轴方向已有两种控制方法</h2>
+<p class="lead">模板边缘影响晶核在哪里形成，偏振光影响已有晶粒中哪些取向更容易保留。两种方法对应不同的制备目标。</p>
+<div class="stage">
+<div class="twins">
+<article><h3>狭缝引导结晶<span>一次沉积，统一升温</span></h3>
+<svg id="channels" role="img" aria-label="低温沉积非晶碲，在平行狭缝内升温结晶，链轴沿缝排列"></svg>
+<p>低温沉积非晶 Te 后回温结晶。对于宽度<strong>小于 20 nm</strong> 的狭缝，研究者测得链轴与缝方向的平均角偏差<strong>低于 5°</strong>。多方位模板值得试验。</p></article>
+<article><h3>线偏振光改写晶向<span>连续薄膜，分区扫描</span></h3>
+<svg id="domains" role="img" aria-label="多晶薄膜晶轴由分散向垂直写入光电场的方向集中"></svg>
+<p>研究者用 <strong>1030 nm、4–10 ps</strong> 的脉冲扫描 Te 薄膜，链轴倾向于垂直写入电场。每处累计数百万个脉冲，整场并行写入仍待验证。</p></article>
+</div></div>
+<p class="verdict"><b>路线选择</b>优先研究连续膜的偏振写入。狭缝线阵本身会产生形状双折射，难以单独判断晶轴的贡献。</p>
+</section>
+
+<section>
+<h2>怎样同时写入多个方向？</h2>
+<p class="lead">让两束等强、相干、旋向相反的圆偏振光小角度交叉。近轴条件下，光强近似均匀，线偏振方向沿薄膜周期性旋转。</p>
+<div class="stage split">
+<div class="plot">
+<svg id="beam" role="img" aria-label="相反旋向的圆偏振光相交，并在样品面形成偏振光栅的光路示意"></svg>
+<label class="range-line">两束光夹角 γ<input id="gamma" type="range" min="1" max="6" step=".1" value="3"><output id="gammaVal">3.0°</output></label>
+</div>
+<div class="story">
+<div><div class="mini-label">写入光场的偏振周期</div><div class="big" id="pitch">19.7 <small>μm</small></div><p>Λ = λ / [2 sin(γ/2)]，λ = 1030 nm</p></div>
+<div><h3>薄膜能复制多细的图案？</h3><p>从大周期逐步缩小，逐点测晶轴。若取向差异消失，检查晶粒尺寸、跨区长晶和热扩散。</p></div>
+<div><h3>波前能随读出光反向吗？</h3><p>干涉测量转换光的相位。切换读出光旋向，检验相位梯度能否反号，同时测转换效率。</p></div>
+</div></div>
+<p class="verdict"><b>进一步推广</b>周期写入成立后，再用偏振掩模投影任意二维图案。整场曝光允许多次脉冲同时照射各区。</p>
+</section>
+
+<section>
+<h2>圆偏振光能否选择限域硒链的螺旋手性？</h2>
+<p class="lead">链轴相同，原子仍可按相反的旋向排列。我们要检验链形成时的光照，能否改变关光后左右手螺旋链的数量比。</p>
+<div class="stage split">
+<div class="plot">
+<div class="selector"><div class="btnline" id="mirrors"><button data-id="0" aria-pressed="true">螺旋 A</button><button data-id="1">镜像 B</button></div><span class="minor">Se 单链与碳管的结构示意</span></div>
+<canvas id="seModel" role="img" aria-label="碳纳米管内硒单螺旋的两种互为镜像的构型"></canvas>
+<label class="range-line">绕管轴旋转<input id="spin" type="range" min="0" max="360" step="2" value="18"><output id="spinVal">18°</output></label></div>
+<div class="story">
+<div><h3>为什么考虑圆偏振光？</h3><p>计算表明，螺旋硒链的电子响应随光的旋向变化。三方硒晶体的实验也表明，光可以促使 Se–Se 键断裂与重组。</p></div>
+<div><h3>两件事能否同时发生？</h3><p>如果两种螺旋在光下形成或存活的概率不同，光照后就可能留下一种占优的手性。</p></div>
+</div></div>
+<p class="verdict"><b>待验证假说</b>镜像模型展示两种可能结构。哪种光偏向哪种链、这种偏置能否保留，都要由结构测量回答。</p>
+</section>
+
+<section>
+<h2>碳管内径影响硒链能否形成单螺旋</h2>
+<p class="lead">同样填入硒，不同管腔中可以出现直链、螺旋链或多条并行链。只有先确认了单螺旋，才适合进一步判断左右手性。</p>
+<div class="stage">
+<div class="trip" id="tubes">
+<article><div class="big">0.73 <small>nm</small></div><svg role="img" aria-label="窄碳管中单根直线链的结构示意"></svg><h3>一根直链</h3><p>该样品的 Se 原子沿管轴排列，缺少可供区分的螺旋旋向。</p></article>
+<article><div class="big" style="color:var(--warm)">0.88 <small>nm</small></div><svg role="img" aria-label="碳管中一根螺旋链的结构示意"></svg><h3>一根螺旋链</h3><p>适合检验手性选择。链在管中能移动和旋转，单张投影可能有歧义。</p></article>
+<article><div class="big">1.10 <small>nm</small></div><svg role="img" aria-label="较宽管中两条平行直链的结构示意"></svg><h3>两根近似平行的直链</h3><p>两条链相互缠绕的投影，也可能让人误判为一根螺旋链。</p></article>
+</div>
+<div class="minor">根据 Cull 等的电镜观察重绘。图中给出三个样品的实测内径，不能据此划定普适的管径阈值。</div>
+</div>
+<p class="verdict"><b>首批样品</b>现有双壁碳纳米管标称外径为 2–4 nm。先实测内径，逐管统计链数、构型和无法判定的比例。</p>
+</section>
+
+<section id="seTest">
+<h2>怎样判断光选择了新生硒链的手性？</h2>
+<p class="lead">若最后右手链更多，可能是成链之初右手链更多，也可能是它们长得更快，或在光照下更难断裂。</p>
+<div class="stage">
+<div class="testgrid">
+<div><span class="n">01　先确认手性</span><h3>能分清两个镜像吗？</h3><p>模拟已知旋向的多角度电镜投影，盲判左右手。保存首张低剂量像，检查后续束照会不会改变构型。</p></div>
+<div><span class="n">02　再分开照光时段</span><h3>变化发生在哪一步？</h3><p>比较只在成链期照光和只在成链后照光。同步记录独立链数、链长及消失比例，区分形成与损失。</p></div>
+<div><span class="n">03　最后翻转光旋向</span><h3>排除管壁自身的影响</h3><p>在内径与宿主手性相近的组内比较两种圆偏振，加入线偏振和等温暗热对照，跨独立批次复验。</p></div>
+</div>
+<div class="memo"><div><div class="formula">η = (N<sub>R</sub> − N<sub>L</sub>) / (N<sub>R</sub> + N<sub>L</sub>)</div><div class="minor">N<sub>R</sub>、N<sub>L</sub> 分别为确认的右手、左手独立螺旋链数</div></div><p><strong>支持手性选择的结果</strong><br>翻转光旋向后，成链早期的 η 相对对照呈相反偏移，关光后仍保留。只测到圆二色性变化，无法判断管内结构。</p></div>
+</div></section>
+
+<section>
+<h2>飞秒光场操纵原子链的局域成键</h2>
+<p class="lead">光先改变电子分布，原子核还来不及移动。此时原子受到的力已经改变，邻近原子就可能向新的平衡位置运动。</p>
+<div class="stage split">
+<div class="plot">
+<div class="selector"><div class="btnline" id="potChoice"><button data-id="0">吸光前</button><button data-id="1" aria-pressed="true">吸光瞬间</button><button data-id="2">弛豫后</button></div><span class="minor">局部势能示意</span></div>
+<svg id="potential" role="img" aria-label="基态与激发态势能曲线。吸光会改变平衡位置，产生驱动原子位移的力"></svg>
+</div>
+<div class="story">
+<div><div class="formula">F<sub>Q</sub> = −∂U / ∂Q</div><p id="forceRead" aria-live="polite"></p></div>
+<div><h3>为什么电子激发会影响成键？</h3><p>在铜卤链中，相邻 Cu 靠近可增强轨道重叠，降低激发电子的能量。周围 Cu–卤素键的形变却要消耗能量。</p></div>
+<div><h3>激子怎样被困住？</h3><p>若局部变形降低了总能量，电子和空穴组成的激子就容易停留在这里。这一过程叫作激子自陷。</p></div>
+</div></div>
+</section>
+
+<section>
+<h2>铜卤双链上可能有三条局部成键路径</h2>
+<p class="lead">在 CsCu₂X₃ 中，卤素 X 可以是 Cl、Br 或 I。铜原子既有沿链的近邻，也有横向近邻，因此激发后可能形成不同的 Cu–Cu 键。</p>
+<div class="stage">
+<div class="trip" id="molrow">
+<article><div class="candidate">构型 1</div><svg role="img" aria-label="一对横向相邻的铜原子成键"></svg><h3>横跨双链成键</h3><p>一对横向相邻的 Cu 靠近，周围 Cu–X 配位随之改变。</p></article>
+<article><div class="candidate">构型 2</div><svg role="img" aria-label="沿链方向的两个铜原子成键"></svg><h3>沿链方向成键</h3><p>同一列的两个 Cu 靠近。对应的原子位移方向与构型 1 不同。</p></article>
+<article><div class="candidate">构型 3</div><svg role="img" aria-label="一个铜原子沿两个方向同时成键"></svg><h3>两个方向同时成键</h3><p>同一个 Cu 与两个方向的近邻形成连接，局部结构进一步重排。</p></article>
+</div>
+<div class="minor">第一性原理计算提出的候选构型。图中只画 Cu 位点，橙色粗线标出候选新键，省略卤素配位。</div>
+</div>
+<p class="verdict"><b>光控目标</b>先让晶格沿指定方向同步振动，再选择产生激子的时刻，检验进入各构型的比例能否改变。</p>
+</section>
+
+<section id="timing">
+<h2>激发光晚到半个振动周期，会改变什么？</h2>
+<p class="lead">第一束光让原子同步振动，第二束光产生激子。改变两束光之间的时延 τ，就能在不同的原子位置和速度下激发电子。</p>
+<div class="stage split">
+<div class="plot">
+<div class="selector"><b id="motionRead" aria-live="polite"></b><span class="minor">单模位移示意，振幅放大</span></div>
+<svg id="phonon" role="img" aria-label="相干晶格振动的两个周期与第二束光的到达时刻"></svg>
+<label class="range-line">时延 τ<input type="range" id="delay" min="0" max="548" step="0.5" value="137"><output id="delayValue">137 fs</output></label>
+<div class="btnline"><button id="half">移动半周期</button><button id="quarter">最近点</button><button id="cross">平衡位置</button></div>
+</div>
+<div class="story deadline">
+<div><div class="mini-label">以 CsCu₂I₃ 的拉曼峰为例</div><div class="big">274 <small>fs / 周期</small></div><p>121.7 cm⁻¹ 对应 3.65 THz。时延相差 137 fs，振动相位相差 180°。</p></div>
+<div><h3>同一位置，运动方向相反</h3><p>比较两次经过平衡位置时的激发结果，可以检验原子速度是否影响分支选择。</p></div>
+<div><h3>第二个时钟用于读出</h3><p>激发后再延迟 t，用探测光跟踪结构弛豫。τ 决定激发时机，t 决定观察时机。</p></div>
+</div></div>
+<p class="verdict"><b>模型边界</b>该拉曼峰与链内 Cu–I 振动有关。能否驱动目标 Cu–Cu 成键位移，还需计算与实验验证。</p>
+</section>
+
+<section>
+<h2>怎样证明光场改变了成键路径？</h2>
+<p class="lead">两项 CsCu₂I₃ 研究都测到了约十几皮秒的过程，却给出不同归属。只看光谱信号衰减多快，很难确定哪一步发生了成键。</p>
+<div class="stage split">
+<div class="plot"><div class="mini-label">两项薄膜研究对时间常数的解释</div><svg id="lifetimes" role="img" aria-label="2020年研究将12皮秒归为激子自陷。2022年研究将725飞秒归为自陷，13皮秒归为冷却重组"></svg><div class="minor">时间轴为对数尺度。各研究的样品和激发条件不同，图中标记对应拟合时间常数。</div></div>
+<div class="story">
+<div><h3>先排除谱峰移动</h3><p>固定吸收剂量，随机扫描时延，测宽带瞬态谱。若峰只在振动期间来回移动，尚不能说明构型比例改变。</p></div>
+<div><h3>再测局部结构</h3><p>选两个差异最大的时延，用时间分辨 Cu K 边 X 射线吸收检查配位变化，同时改变重复频率排查累积加热。</p></div>
+</div>
+</div>
+<p class="verdict"><b>关键证据</b>振动衰减后，不同构型的占比仍随制备时延 τ 周期性变化，且局部结构测量支持同一结论。</p>
+</section>
+
+</main>
+<footer><div id="bar"></div>
+<div class="bar"><button class="trigger" id="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 0-4-2-9 0V4M12 5v15"/></svg>讲稿与文献</button><span id="footref"></span></div>
+<div class="flip"><span class="num" id="counter" aria-live="polite"></span><button class="round" id="back" aria-label="上一页"></button><button class="round" id="next" aria-label="下一页"></button></div></footer>
+</div>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="dh"><h2 id="panelTitle">目录</h2><button id="xPanel" aria-label="关闭侧栏" class="round"><svg viewBox="0 0 24 24" style="width:22px" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 4 16 16M4 20 20 4"/></svg></button></div><div id="panelBody"></div></dialog>
+<noscript>请在启用 JavaScript 的浏览器中打开本地汇报。</noscript>
+<script>window.drawChainHero=function(canvas){
+  const w=canvas.clientWidth||640,h=canvas.clientHeight||560;
+  canvas.width=Math.round(2*w);canvas.height=Math.round(2*h);
+  const c=canvas.getContext("2d"),size=Math.min(w/640,h/560)*2;
+  c.setTransform(size,0,0,size,w,h);
+  const {sin,cos,PI,exp,sqrt}=Math,tau=2*PI;
+  const ct=cos(.66),st=sin(.66);
+  function xy(x,y){return [ct*x+st*y,ct*y-st*x]}
+  function halo(x,y,r,rgb,f){
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    for(const [a,v] of [[0,1],[.16,.69],[.42,.28],[.66,.085],[1,0]])g.addColorStop(a,"rgba("+rgb+","+(f*v)+")");
+    c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function veil(x,y,width,height,angle,rgb,f){
+    c.save();c.translate(x,y);c.rotate(angle);c.scale(width,height);halo(0,0,1,rgb,f);c.restore();
+  }
+  veil(0,0,390,182,-.6,"37,166,181",.22);
+  veil(5,12,235,96,.25,"234,161,74",.13);
+  veil(150,-95,154,122,-.5,"15,117,158",.28);
+
+  // A threefold screw axis. Each successive site rises by a third of a turn.
+  const sites=[];
+  for(let i=-5;i<=5;i++){
+    const a=157*PI/180-i*tau/3, z=-i*91*.751+52*.66*cos(a), mag=2300/(2300-z);
+    const [x,y]=xy((i*91*.66+52*.751*cos(a))*mag+24,52*sin(a)*mag);
+    sites.push({x,y,r:38*mag,z,i,near:mag});
+  }
+  // A continuous, circularly polarized optical trace wraps around the chain.
+  function rayPoint(s,q){
+    const phi=s*tau/301+.47+.21*q, rad=113+15*cos(s/101)+22*q;
+    const z=cos(phi);
+    const [x,y]=xy(s-rad*.096*z,rad*sin(phi));
+    return {x,y,z};
+  }
+  function ribbon(front){
+    c.save();
+    c.globalCompositeOperation="lighter";
+    function stroke(q,width,alpha,colour){
+      const g=c.createLinearGradient(...xy(-348,0),...xy(348,0));
+      for(const [a,k] of [[0,0],[.11,.56],[.23,.75],[.48,1],[.77,.78],[.9,.42],[1,0]])g.addColorStop(a,"rgba("+colour+","+(alpha*k)+")");
+      c.strokeStyle=g;c.lineWidth=width;c.beginPath();
+      let live=false,prev=null;
+      for(let s=-432;s<=432;s+=1.2){
+        const pt=rayPoint(s,q);
+        if((pt.z>0)===front){
+          if(live)c.lineTo(pt.x,pt.y);else {if(prev)c.moveTo(prev.x,prev.y);else c.moveTo(pt.x,pt.y);c.lineTo(pt.x,pt.y)}
+          live=true;
+        }else live=false;
+        prev=pt;
+      }
+      c.stroke();
+    }
+    for(const [b,opacity] of [[49,.019],[30,.029],[15,.039],[8,.10],[4,.19]]) stroke(0,b,opacity,"255,116,21");
+    for(let j=-10;j<=10;j++){
+      const q=j/10;
+      stroke(q,j===0?2.35:1,j===0?.93:.157+.42*exp(-2.6*q*q),j===0?"255,201,117":"241,143,50");
+    }
+    for(let j of [-1.62,-1.35,1.36,1.72])stroke(j,.85,.15,"255,185,90");
+    c.restore();
+  }
+  ribbon(false);
+
+  function atomTexture(){
+    const n=288,el=canvas.ownerDocument.createElement("canvas");el.width=n;el.height=n;
+    const ctx=el.getContext("2d"),pixels=ctx.createImageData(n,n),data=pixels.data;
+    const sq=t=>t*t;
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      const u=2*(x+.5)/n-1,v=2*(y+.5)/n-1,n2=u*u+v*v;
+      if(n2>=1)continue;
+      const z=sqrt(1-n2),idx=4*(y*n+x),f=Math.max(0,.53*z-.69*v-.46*u);
+      const diff=.75*f*f+.25*f;
+      const edge=(1-z)**2.4, rim=(.55+.45*Math.abs(.75*u-.66*v))*edge;
+      const sky=exp(-8*sq(v+.65*z+.24*u)-1.4*sq(u+.32));
+      const soft=exp(-10*sq(v+.43)-9*sq(u+.38));
+      const s=.69*(v+.46)-.72*(u+.33),t=.72*(v+.46)+.69*(u+.33);
+      const glint=exp(-14*s*s-85*t*t)+.95*exp(-108*s*s-820*t*t);
+      const low=Math.max(0,.69*v-.7*u)*exp(-9*sq(z-.39));
+      const strip=exp(-50*sq(z-.39))*Math.max(0,.2-.81*v-.59*u);
+      const gold=exp(-48*sq(z-.36))*Math.max(0,.8*u+.45*v)**3;
+      const broad=exp(-6*sq(z-.37))*Math.max(0,.9*u+.4*v)**4;
+      const shine=2.8*sin(u*355+v*483)*sin(u*111+v*172);
+      data[idx]=3+6*diff+19*sky+29*soft+164*glint+71*rim+27*strip+240*gold+49*broad+shine;
+      data[idx+1]=28+121*diff+36*sky+49*soft+133*glint+137*rim+69*strip+34*low+130*gold+13*broad+shine;
+      data[idx+2]=40+113*diff+35*sky+49*soft+132*glint+140*rim+73*strip+49*low+41*gold+shine;
+      data[idx+3]=Math.min(255,255*n*(1-n2)*.26);
+    }
+    ctx.putImageData(pixels,0,0);
+    return el;
+  }
+  const tex=atomTexture();
+  function bond(p,b){
+    const len=Math.hypot(b.x-p.x,b.y-p.y),r=.134*(p.r+b.r);
+    c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(b.y-p.y,b.x-p.x));
+    const cosTheta=len/Math.hypot(len,(b.z-p.z)*p.near);
+    const entry=cosTheta*Math.sqrt(p.r*p.r-r*r);
+    c.beginPath();
+    c.moveTo(entry,-r);c.lineTo(len,-r);c.lineTo(len,r);c.lineTo(entry,r);
+    c.ellipse(entry,0,r*Math.max(.08,Math.sqrt(1-cosTheta*cosTheta)),r,0,Math.PI*.5,Math.PI*1.5);
+    c.clip();
+    const grad=c.createLinearGradient(0,-r,0,r);
+    for(let [stop,col] of [[0,"#287888"],[.09,"#69b9bf"],[.22,"#b4eeeb"],[.28,"#74c8cf"],[.56,"#217d93"],[.79,"#134256"],[.93,"#153545"],[1,"#be8e5c"]])grad.addColorStop(stop,col);
+    c.fillStyle=grad;c.fillRect(0,-r,len,2*r);
+    const shadow=c.createLinearGradient(0,0,len,0);
+    for(let [s,a] of [[0,.47],[.20,.55],[.39,.04],[.6,.02],[.76,.42],[1,.8]])shadow.addColorStop(s,"rgba(0,20,32,"+a+")");
+    c.fillStyle=shadow;c.fillRect(0,-r,len,2*r);
+    c.restore();
+  }
+  for(let k=sites.length-1;k>=0;k--){
+    const p=sites[k],r=p.r;
+    c.save();c.translate(p.x,p.y);
+    c.drawImage(tex,-r,-r,2*r,2*r);
+    c.beginPath();c.arc(0,0,r-.15,0,tau);c.clip();
+    if(k>=1){
+      const b=sites[k-1],dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);
+      halo(dx/d*r*.81,dy/d*r*.81,r*.89,"0,16,29",.77);
+    }
+    c.fillStyle="rgba(4,30,47,"+Math.max(0,.035*p.i)+")";c.fillRect(-r,-r,2*r,2*r);
+    c.restore();
+    if(k>=1)bond(p,sites[k-1]);
+  }
+  ribbon(true);
+  c.save();c.globalCompositeOperation="lighter";
+  let spot=rayPoint(-28,0);
+  halo(spot.x,spot.y,43,"255,163,65",.47);
+  halo(spot.x,spot.y,12,"255,217,137",.9);
+  veil(spot.x,spot.y,70,1.5,-.22,"255,220,133",.61);
+  veil(spot.x,spot.y,28,1.4,1.35,"255,213,145",.39);
+  c.restore();
+  c.save();c.globalCompositeOperation="destination-in";
+  for(const dir of [[320,0],[0,280]]){
+    const mask=c.createLinearGradient(-dir[0],-dir[1],dir[0],dir[1]);
+    mask.addColorStop(0,"rgba(255,255,255,0)");mask.addColorStop(.041,"#fff");mask.addColorStop(.959,"#fff");mask.addColorStop(1,"rgba(255,255,255,0)");
+    c.fillStyle=mask;c.fillRect(-700,-700,1400,1400);
+  }
+  c.restore();
+};
+
+// Schematic Se single chain. Three atoms per turn, in an achiral armchair tube.
+// Positive pitch gives a right-handed helix in the (axial, up, forward) basis.
+window.drawSeHelix = function drawSeHelix(canvas, sign = 1, angle = 0) {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  if (!W || !H) return;
+  if (canvas.width !== W*2) canvas.width = W*2;
+  if (canvas.height !== H*2) canvas.height = H*2;
+  const g = canvas.getContext('2d'), {sin,cos,PI,sqrt} = Math, tau=2*PI;
+  const tilt=.151, yaw=.386, ca=cos(yaw), sa=sin(yaw), focal=26;
+  const rings=7, cols=25, unit=tau/(3*rings), dx=unit*sqrt(3)/2;
+  const len=cols*dx, lo=-len/2, hi=len/2;
+  const S=Math.min(W/7.29,H/3.31);
+  const roll=Number.isFinite(angle)?angle:0;
+  function pos(ax,r,t) {
+    const z=r*sin(t), depth=z*ca-ax*sa, k=focal/(focal-depth);
+    return {x:(ca*ax+sa*z)*k,y:-r*cos(t)*k,k,depth,t,ax};
+  }
+  const stops=(grad,colors)=>{for(const [p,c] of colors)grad.addColorStop(p,c);return grad};
+  const disk=(x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill()};
+  g.save();
+  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,H);
+  g.translate(W/2+.045*S,H/2-.034*S);
+  g.scale(S,S);g.rotate(-tilt);g.lineCap='round';g.lineJoin='round';
+  function haze(x,y,w,h,c) {
+    g.save();g.translate(x,y);g.scale(w,h);
+    const a=g.createRadialGradient(0,0,0,0,0,1);
+    a.addColorStop(0,c);a.addColorStop(1,'rgba(62,100,100,0)');
+    disk(0,0,1,a);g.restore();
+  }
+  haze(-.14,1.05,3.24,.26,'rgba(33,74,76,.16)');
+  haze(-.34,1.036,3.0,.11,'rgba(38,78,83,.105)');
+  const theta=Math.asin(1/(ca*focal));
+  function surface(front) {
+    const a=front?theta:-tau/2-theta,b=front?PI-theta:theta;
+    const p=pos(lo,1,a);
+    g.beginPath();g.moveTo(p.x,p.y);
+    for(let i=1;i<=64;i++){const q=pos(lo,1,a+(b-a)*i/64);g.lineTo(q.x,q.y)}
+    for(let i=64;i>=0;i--){const q=pos(hi,1,a+(b-a)*i/64);g.lineTo(q.x,q.y)}
+    g.closePath();
+    const grad=g.createLinearGradient(0,-1,0,1);
+    g.fillStyle=stops(grad,front?[
+      [0,'rgba(28,75,84,.07)'],[.13,'rgba(118,177,180,.06)'],
+      [.21,'rgba(255,255,255,.28)'],[.32,'rgba(210,243,242,0)'],
+      [.71,'rgba(210,243,242,0)'],[.91,'rgba(55,114,119,.09)'],
+      [.98,'rgba(25,80,86,.15)'],[1,'rgba(31,81,89,.025)']
+    ]:[
+      [0,'rgba(22,69,76,.24)'],[.11,'rgba(89,143,146,.11)'],
+      [.38,'rgba(172,211,207,.12)'],[.67,'rgba(195,223,221,.16)'],
+      [.93,'rgba(65,119,119,.15)'],[1,'rgba(26,77,77,.24)']
+    ]);g.fill();
+  }
+  // Roll a hexagonal lattice onto the cylinder. Two sites per repeat per column.
+  const carbon=[],bonds=[],meshA=[],meshB=[];
+  for(let i=0;i<=cols;i++) {
+    const ax=lo+dx*i;
+    meshA[i]=[];meshB[i]=[];
+    for(let j=0;j<rings;j++) {
+      const t=(3*j+(i%2)*1.5)*unit+.135+roll;
+      const a=pos(ax,1,t), b=pos(ax,1,t+unit);
+      meshA[i].push(a);meshB[i].push(b);
+      carbon.push(a,b);bonds.push([a,b]);
+      if(i){
+        bonds.push([a,meshB[i-1][(j+rings-1+i%2)%rings]]);
+        bonds.push([b,meshA[i-1][(j+i%2)%rings]]);
+      }
+    }
+  }
+  function mesh(front) {
+    const fade=(t,x)=>{
+      const edge=Math.pow(Math.abs(cos(t)),2.2);
+      const rim=Math.pow(Math.abs(x)/hi,7);
+      return front?Math.min(.84,.065+.57*edge+.44*rim):.14+.16*edge+.20*rim;
+    };
+    g.strokeStyle=front?'#194b55':'#588180';
+    for(const [a,b] of bonds) {
+      let d=b.t-a.t;if(d>PI)d-=tau;if(d<-PI)d+=tau;
+      const t=a.t+d/2;
+      if((sin(t)>sin(theta))!==front)continue;
+      g.globalAlpha=fade(t,(a.ax+b.ax)/2);
+      g.lineWidth=(a.k+b.k)*.5*(front?.012:.009);
+      g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+    }
+    for(const a of carbon) {
+      if((sin(a.t)>sin(theta))!==front)continue;
+      const r=(front?.021:.015)*a.k;
+      g.globalAlpha=Math.min(1,fade(a.t,a.ax)*1.34);
+      disk(a.x,a.y,r,front?'#214b54':'#557e7e');
+      if(front)disk(a.x-r*.23,a.y-r*.36,r*.38,'rgba(185,224,218,.56)');
+    }
+    g.globalAlpha=1;
+  }
+  surface(false);mesh(false);
+  // Depth-sort cylinders and spheres so a rotating chain occludes itself.
+  const chain=[],parts=[],n=16;
+  for(let i=0;i<n;i++){
+    const a=pos((len-.40)*(i/(n-1)-.5),.337,.51+roll+(sign<0?-1:1)*tau*i/3);
+    chain.push(a);parts.push({depth:a.depth,a});
+    const halo=g.createRadialGradient(a.x,a.y,.135,a.x,a.y,.47);
+    halo.addColorStop(0,'rgba(242,131,40,.17)');halo.addColorStop(1,'rgba(242,131,40,0)');
+    disk(a.x,a.y,.47,halo);
+    if(i) {
+      const b=chain[i-1];parts.push({depth:(a.depth+b.depth)/2,a,b});
+    }
+  }
+  for(const {a,b} of parts.sort((u,v)=>u.depth-v.depth)) {
+    if(b){
+      const x=b.x-a.x,y=b.y-a.y,d=Math.hypot(x,y),r=.049*(a.k+b.k)/2;
+      if(d<.001) continue;
+      let px=-y/d,py=x/d;
+      if(py+.5*px<0){px=-px;py=-py}
+      const fill=g.createLinearGradient(a.x-r*px,a.y-r*py,a.x+r*px,a.y+r*py);
+      g.strokeStyle=stops(fill,[[0,'#ac4818'],[.18,'#ffc369'],[.4,'#f89539'],[.76,'#be4817'],[1,'#822f12']]);
+      g.lineWidth=2*r;
+      const f=.235;
+      g.beginPath();g.moveTo(a.x+x*f,a.y+y*f);g.lineTo(b.x-x*f,b.y-y*f);g.stroke();
+    }else{
+      const x=a.x,y=a.y,r=.163*a.k,back=sin(a.t)<0;
+      const fill=g.createRadialGradient(x-r*.35,y-r*.5,r*.016,x-r*.14,y-r*.24,r*1.26);
+      disk(x,y,r,stops(fill,[
+        [0,'#fffadc'],[.13,'#ffdc88'],[.32,back?'#fe9c38':'#ffad3e'],
+        [.59,back?'#d85a16':'#ee691c'],[.81,back?'#923114':'#ac3310'],
+        [.93,'#8c2a0f'],[1,'#ff9140']
+      ]));
+      disk(x-r*.35,y-r*.49,r*.115,'rgba(255,253,227,.83)');
+    }
+  }
+  surface(true);mesh(true);
+  g.restore();
+};
+
+(()=>{
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const A='#0e746e',D='#112f3e',B='#2a608e',C='#b9471b',M='#4b646c',G='#adbfbe',P='#edf2f0';
+const pi=Math.PI,cos=Math.cos,sin=Math.sin,rad=a=>a*pi/180;
+const line=(x,y,xx,yy,c=M,w=2,attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+attr+'/>';
+const circle=(x,y,r,c,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attr+'/>';
+const box=(x,y,w,h,c,r=0,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'" '+attr+'/>';
+const txt=(x,y,t,size=19,c=D,align='middle',bold=500)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+bold+'" text-anchor="'+align+'">'+t+'</text>';
+const path=(p,c,w=2,attr='')=>'<path d="'+p+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round" stroke-linecap="round" '+attr+'/>';
+function arrow(x,y,u,v,c,w=2.3,size=8){
+const a=Math.atan2(v-y,u-x);
+return line(x,y,u,v,c,w)+[.54,-.54].map(z=>line(u,v,u-size*cos(a+z),v-size*sin(a+z),c,w)).join('');
+}
+function draw(sel,w,h,m){
+const e=typeof sel==='string'?$(sel):sel;e.setAttribute('viewBox','0 0 '+w+' '+h);e.innerHTML=m;
+}
+function axis(x,y,a,r,c,w=3,direct=false){
+let dx=cos(a)*r,dy=-sin(a)*r;
+return direct?arrow(x-dx,y-dy,x+dx,y+dy,c,w,r*.64):line(x-dx,y-dy,x+dx,y+dy,c,w)
+}
+function range(n,fun){return Array.from({length:n},(_,i)=>fun(i)).join('')}
+function atoms(id){
+ return '<defs>'+[['a','#d1fffc','#259c96','#055059'],['o','#fff2c8','#f78b37','#9b300c'],['b','#f7ffff','#8caab2','#445e6b']].map(([key,light,mid,dark])=>'<radialGradient id="'+id+key+'" cx=".31" cy=".24" r=".78"><stop stop-color="'+light+'"/><stop offset=".45" stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>').join('')+'</defs>'
+}
+function select(group,cb){
+const buttons=all(group+' button');const set=k=>{buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));cb(k)};
+buttons.forEach((b,i)=>b.onclick=()=>set(i));set(Math.max(0,buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')))
+}
+draw('#mini1',160,94,range(12,i=>axis(21+(i%4)*37,17+30*Math.floor(i/4),rad(15+42*(i%4)),12,A,4)));
+draw('#mini2',160,94,atoms('mn')+range(12,i=>line(9+i*12,47+24*sin(i*2.09),21+i*12,47+24*sin((i+1)*2.09),C,4))+range(13,i=>circle(9+i*12,47+24*sin(i*2.09),7+1.8*cos(i*2.09),'url(#mno)')));
+draw('#mini3',160,94,atoms('mu')+line(57,24,57,70,C,10)+line(57,24,104,24,C,10)+range(8,i=>circle(13+(i%4)*46,24+46*Math.floor(i/4),11,(i===1||i===2||i===5)?'url(#muo)':'url(#mua)')));
+let mode=1,sign=1;
+function axes(){
+ for(let p=0;p<3;p++){
+ let s='',c=[B,A,C][p];
+ for(let i=0;i<9;i++)for(let j=0;j<7;j++){
+ const x=26+i*41,y=24+j*36;
+ if(mode===2&&i===4&&j===3){s+=circle(x,y,4,M);continue}
+ const th=mode===0?pi/6:mode===1?pi*i/8:Math.atan2(3-j,i-4)/2;
+ const a=p===0?th-pi/2:p===1?th:2*sign*th;
+ if(p===1){
+  s+=axis(x,y,a,13,'#518780',2.7);
+  for(let k=-2;k<3;k++)s+=circle(x+k*6*cos(a),y-k*6*sin(a),2.95,A)
+ }else s+=axis(x,y,a,13.2,c,3.2,p===2);
+ }
+ draw('#field'+p,380,264,s);
+ }
+ $('#phaseVerdict').textContent=['各处相位相同，波前保持平坦','从左到右，相位变化 '+(sign>0?'+':'−')+'360°','绕中心一周，相位变化 '+(sign>0?'+':'−')+'360°'][mode];
+ $('#signFormula').textContent='φ = '+(sign>0?'+':'−')+'2θ，向右为零相位';
+}
+select('#fields',k=>{mode=k;axes()});$('#hand').onclick=()=>{sign*=-1;$('#hand').setAttribute('aria-pressed',String(sign<0));axes()};
+function panels(){
+let l=atoms('slot'),r='';
+for(let a=0;a<2;a++){
+ const left=9+a*332;
+ l+=box(left,15,259,164,'#dde6e4',6);
+ for(let j=0;j<4;j++){
+ const y=41+j*37;
+ l+=box(left+10,y-11.5,239,23,'#fafcfb',2);
+ if(a===0)l+=range(37,i=>circle(left+18+i*6.15,y+6*sin(234*i+5*j),3.35,'url(#slotb)'));
+ else l+=line(left+19,y,left+239,y,A,4)+range(22,i=>circle(left+19+i*10.5,y,5.2,'url(#slota)'));
+ }
+ l+=txt(left+129,209,a?'升温后沿狭缝结晶':'非晶 Te 沉积',20);
+ r+=box(left,15,259,164,P,6);
+ for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+ const x=left+26+i*51.5,y=43+j*54,ang=a?pi/2+.16*sin(i*456+j*2):i*3.4+cos(i+j*16)*2.2;
+ for(let k=-1;k<=1;k++)r+=axis(x+7*k*sin(ang),y+7*k*cos(ang),ang,16,a?A:'#567988',3.8);
+ }
+ r+=txt(left+129,209,a?'链轴趋于竖直排列':'多晶膜取向分散',20);
+}
+l+=arrow(279,96,324,96,A,3,10);
+r+=arrow(280,94,322,94,B,2.8,9)+arrow(321,94,280,94,B,2.8,9)+txt(301,78,'E',21,B);
+draw('#channels',610,222,l);draw('#domains',610,222,r);
+}
+panels();
+function grating(){
+const g=+$('#gamma').value,L=1.03/(2*sin(rad(g/2))),tilt=122+g*13;
+$('#gammaVal').textContent=g.toFixed(1)+'°';$('#pitch').innerHTML=L.toFixed(1)+' <small>μm</small>';
+let s='';
+for(let j of [-1,1]){
+ const x=360+j*tilt;
+ const c=j===1?C:B;
+ s+=txt(x,25,j===1?'圆偏振 σ−':'圆偏振 σ+',19,c);
+ s+=path('M '+x+' 54 L 360 218',c,28,'opacity=".09"');
+ s+=arrow(x,54,360,218,c,2.5,11);
+ for(let m=0;m<3;m++){
+ let q=.175+m*.175,xx=360+j*tilt*(1-q),yy=54+q*164;
+ s+='<ellipse cx="'+xx+'" cy="'+yy+'" rx="21" ry="7.5" transform="rotate('+j*Math.atan(tilt/164)*180/pi+' '+xx+' '+yy+')" fill="none" stroke="'+c+'" stroke-width="1.8"/>';
+ }
+}
+s+=path('M '+(360-tilt*.29)+' 170 Q360 133 '+(360+tilt*.29)+' 170',M,1.7)+txt(360,141,'γ',25,D);
+s+=box(68,218,584,10,'#86acae',3)+box(68,228,584,7,'#d2e0e0')+txt(68,201,'Te 薄膜',19,M,'start');
+s+=txt(650,201,'交角示意，未按比例',16,M,'end');
+s+=txt(68,268,'样品面上的线偏振方向',19,D,'start')+txt(652,268,'横向范围 40 μm',18,M,'end');
+s+=box(68,283,584,67,P,4);
+s+=range(31,i=>axis(85+550*i/30,316,pi*i/30*40/L,14.5,A,2.9));
+s+=line(85,367,635,367,G,1.3)+range(5,i=>line(85+i*137.5,363,85+i*137.5,372,G,1.5)+txt(85+i*137.5,393,i*10,17,M));
+draw('#beam',720,402,s);
+}
+$('#gamma').oninput=grating;grating();
+let chirality=1;
+function se(){
+ const canvas=$('#seModel');if(!canvas.clientWidth)return;
+ const deg=Number($('#spin').value);
+ $('#spinVal').textContent=deg+'°';window.drawSeHelix(canvas,chirality,rad(deg))
+}
+select('#mirrors',k=>{chirality=k?-1:1;se()});
+$('#spin').oninput=se;
+function tubes(){
+all('#tubes svg').forEach((e,j)=>{
+ const h=[42,51,64][j],id='t'+j;
+ let s=atoms(id);
+ s+=box(21,87-h,338,h*2,'#e6f0ee');
+ for(let i=0;i<=4;i++){let pos=87+cos(pi*i/4)*h;s+=line(21,pos,359,pos,i===0||i===4?'#7c9b9f':'#c7dbda',1.6)}
+ s+='<ellipse cx="359" cy="87" rx="13" ry="'+h+'" stroke="#799799" stroke-width="1.8" fill="none"/>';
+ for(let row=0;row<(j===2?2:1);row++){
+ const ar=Array.from({length:15},(_,i)=>[44+i*20.6,j===0?87:j===1?87+sin(i*2*pi/3+.32)*24:67+40*row,j===1?9+1.5*cos(i*2*pi/3+.32):8]);
+ for(let i=1;i<ar.length;i++)s+=line(...ar[i-1].slice(0,2),...ar[i].slice(0,2),'#ad5b2d',5);
+ ar.sort((a,b)=>a[2]-b[2]).forEach(t=>s+=circle(...t,'url(#'+id+'o)'));
+ }
+ s+='<ellipse cx="21" cy="87" rx="13" ry="'+h+'" stroke="#799799" stroke-width="1.8" fill="#f6fffd" fill-opacity=".38"/>';
+ draw(e,380,174,s)
+})
+}
+tubes();
+function well(stage){
+const x0=226,xe=467,yg=x=>325-.00245*(x-x0)**2,ye=x=>179-.00158*(x-xe)**2;
+let s=arrow(62,362,688,362,M,2,8)+arrow(62,362,62,12,M,2,8)+txt(52,25,'U',21,D,'end')+txt(684,394,'局部位移 Q',19,D,'end');
+function curve(x1,x2,f,c){let p='';for(let i=x1;i<=x2;i+=2)p+=(i===x1?'M':'L')+i+' '+f(i);return path(p,c,3.7)}
+s+=curve(87,544,yg,A)+curve(174,664,ye,C);
+s+=txt(117,325,'基态',20,A)+txt(562,215,'激发态',20,C);
+for(let [x,y,str] of [[x0,yg(x0),'原平衡位置'],[xe,ye(xe),'新平衡位置']])s+=line(x,y+10,x,362,G,1.8,'stroke-dasharray="5 6"')+txt(x,389,str,18,M);
+if(stage===0)s+=circle(x0,yg(x0),10,A)+txt(x0,286,'合力为零',20,A);
+if(stage===1)s+=circle(x0,yg(x0),7,A)+arrow(x0,yg(x0)-15,x0,ye(x0)+15,B,2.8,11)+txt(x0-18,191,'吸光',19,B,'end')+circle(x0,ye(x0),10,C)+arrow(x0+15,ye(x0),x0+150,ye(x0),C,3.4,12)+txt(x0+85,ye(x0)-18,'新作用力',19,C);
+if(stage===2)s+=circle(x0,ye(x0),6,'#d6a08d')+path('M240 83 Q335 164 448 166',C,2.6,'stroke-dasharray="5 6"')+circle(xe,ye(xe),10,C)+txt(xe,137,'局部弛豫',19,C);
+draw('#potential',715,407,s);
+$('#forceRead').textContent=['基态势能在原位置达到局部最低点，沿这个位移方向的合力为零。','吸光瞬间，原子位置 Q 几乎没变。激发态势能曲线在此处有斜率，合力开始推动原子。','原子向激发态的局部势能最低点移动。激子复合后，原子仍可能回到原来的位置。'][stage];
+}
+select('#potChoice',well);
+all('#molrow svg').forEach((e,k)=>{
+ const id='mo'+k;let s=atoms(id);
+ let pts=[[50,66],[145,66],[240,66],[335,66],[50,163],[145,163],[240,163],[335,163]];
+ for(let x=0;x<4;x++)s+=line(...pts[x],...pts[x+4],G,1.8,'stroke-dasharray="5 5"');
+ for(let r=0;r<2;r++)s+=line(...pts[4*r],...pts[4*r+3],G,1.8,'stroke-dasharray="5 5"');
+ if(k!==1){pts[1][1]+=16;pts[5][1]-=16}if(k!==0){pts[1][0]+=16;pts[2][0]-=16}
+ const chosen=[[1,5],[1,2],[1,5,2]][k];
+ for(const ix of chosen.slice(1))s+=line(...pts[1],...pts[ix],C,13)+line(...pts[1],...pts[ix],'#fa9e52',6);
+ pts.forEach((p,i)=>s+=circle(...p,chosen.includes(i)?21:17,'url(#'+id+(chosen.includes(i)?'o':'a')+')'));
+ s+=arrow(39,217,345,217,M,2,8)+txt(192,246,'链轴方向',18,M);
+ draw(e,384,259,s);
+});
+function timing(){
+const delay=Number($('#delay').value),t=delay/274*2*pi,q=sin(t),v=cos(t);
+const L=84,R=747,Y=206,X=a=>L+(R-L)*a/548,y=a=>Y-56*sin(2*pi*a/274);
+let s=atoms('ph');
+const stat=Math.abs(v)<.00001?(q>0?'最近点':'最远点'):v>0?'正在靠近':'正在远离';
+$('#motionRead').textContent='原子对'+(stat.endsWith('点')?'到达':'')+stat;
+$('#delayValue').textContent=delay+' fs';
+s+=txt(4,56,'相对运动',19,M,'start')+txt(750,56,'相位 '+(delay*360/274).toFixed(0)+'°',19,A,'end');
+for(let j of [-1,1]){
+ const p=405+j*92,x=405+j*(92-q*33),dir=-j*Math.sign(v);
+ s+=line(p,12,p,91,G,1.5,'stroke-dasharray="4 4"')+circle(x,52,24,'url(#pho)');
+ if(Math.abs(v)>.0001)s+=arrow(x+dir*31,52,x+dir*(39+22*Math.abs(v)),52,A,3.2,8)
+}
+s+=txt(L,118,'控制光',17,M,'start')+txt(R,118,'激发光',17,C,'end')+line(R-85,112,R-63,112,C,3);
+s+=line(L,Y,R,Y,G,1.6,'stroke-dasharray="5 5"')+line(L,133,L,276,M,2.5);
+for(let i=0;i<=4;i++){
+ const x=X(i*137);
+ s+=line(x,271,x,278,G)+txt(x,300,i*137,18,M);
+}
+s+=txt(56,Y+6,'平衡',17,M,'end')+txt(56,Y-50,'较近',17,M,'end')+txt(56,Y+61,'较远',17,M,'end')+txt((R+L)/2,330,'相对时延 τ（fs）',17,M);
+s+=path(range(549,i=>(i?' L':'M')+X(i).toFixed(2)+' '+y(i).toFixed(2)),A,3.8);
+s+=line(X(delay),132,X(delay),273,C,2.4)+circle(X(delay),y(delay),7,C);
+draw('#phonon',780,340,s);
+}
+$('#delay').oninput=timing;
+$('#half').onclick=()=>{$('#delay').value=Number($('#delay').value)+(Number($('#delay').value)>411?-137:137);timing()};
+$('#quarter').onclick=()=>{$('#delay').value=68.5;timing()};
+$('#cross').onclick=()=>{$('#delay').value=137;timing()};timing();
+function timeline(){
+const fx=s=>167+(Math.log10(s)+1)*161;
+let s='';
+for(let [i,tr] of [[0,'2020 年'],[1,'2022 年']]){
+ let y=89+130*i;
+ s+=txt(6,y+6,tr,21,D,'start',650)+txt(6,y+32,i?'Chen 等':'Kentsch 等',17,M,'start')+line(152,y,668,y,G,2);
+}
+[.1,1,10,100].forEach(v=>{const x=fx(v);s+=line(x,41,x,270,'#bfcdcc',1.5,'stroke-dasharray="4 5"')+txt(x,297,v,18,M)});
+for(let [t,y,name,c] of [[12,89,'12 ps　自陷',A],[.725,219,'725 fs　自陷',A],[13,219,'13 ps　冷却与重组',C]]){
+ let x=fx(t);
+ s+=circle(x,y,9,c)+txt(x,y-25,name,21,c,'middle',600)
+}
+s+=txt(410,333,'拟合时间常数（ps）',19,M);
+draw('#lifetimes',690,343,s);
+}timeline();
+function fit(){
+ const canvas=$('#hero');if(canvas.clientWidth)window.drawChainHero(canvas);se()
+}
+window.renderChainDiagrams=fit;
+new ResizeObserver(fit).observe($('#frame'));
+})();
+
+(()=>{
+const sections=[...document.querySelectorAll('main section')];
+const total=sections.length;
+const refs=[
+  {short:'封面示意',note:'这页提出一个总问题。我们过去已经能从成键维度解释缺陷、生长和器件差异。现在把光场当作一个可调输入，问它能不能选择链的方向、链的手性，或激发后原子的连接方式。右侧图是结构示意，用来帮助建立空间直觉，不代表实测晶体图像。',refs:[]},
+  {short:'研究问题',note:'三个方向共享一个判断标准。先找到一个可以独立改变的光场变量，再测量原子结构或局部激发态的直接响应，最后检查光学信号是否由这个结构变化解释。这样可以避免只看到偏振响应或发光变化就把它解释成新的成键机制。',refs:[['Chained Materials，Chemical Reviews 2026','https://pubs.acs.org/doi/abs/10.1021/acs.chemrev.5c00527']]},
+  {short:'方向一：光写入取向',note:'第一条路线距离现有能力最近。Te 和 Sb2Se3 都有明显的晶体各向异性，Te 还有线偏振皮秒激光改写晶轴的实验。这里的关键升级，是把分区改写推进到同一片膜上不同位置的取向控制，再用偏振转换光的相位读出晶轴是否真的被写进材料。',refs:[['Light-Programmable Reorientation of Te，Nano Letters 2026','https://doi.org/10.1021/acs.nanolett.5c04774'],['Heteroepitaxial Sb2Se3，Materials Horizons 2025','https://doi.org/10.1039/D5MH00225G'],['几何相位介质超表面原理','https://pmc.ncbi.nlm.nih.gov/articles/PMC5035844/']]},
+  {short:'方向一：已有控制',note:'这里把两个先例放在一起看。纳米狭缝利用边缘成核和链方向快速生长，得到小于五度的取向偏差。偏振激光则通过取向相关的吸收和热动力学改写多晶膜。多方位模板适合一次沉积并行结晶，偏振投影适合连续膜的光学写入，二者还需要通过本征双折射测量来分开。',refs:[['Deterministic Patterning of Te Quantum Wires，Advanced Materials 2026','https://doi.org/10.1002/adma.75006'],['Polarization and Seed Orientation of Sb2S3，Crystal Growth & Design 2021','https://doi.org/10.1021/acs.cgd.0c01230'],['Spatially-Controlled Sb2S3 Crystallization，Advanced Materials 2025','https://doi.org/10.1002/adma.202506609']]},
+  {short:'方向一：一次全场写入',note:'两束反旋圆偏振光可以生成空间变化的线偏振方向。演示中的夹角只决定写入图案的空间周期，材料能否复制这个周期要靠实验测量。首轮应从大周期开始，逐步缩小，并同时记录晶粒尺寸、边界过渡宽度和温升，避免把热扩散造成的图案模糊误判为材料没有取向响应。',refs:[['Plasmonic Photopatterning of Complex Orientations，Advanced Materials 2016','https://doi.org/10.1002/adma.201506002']]},
+  {short:'方向二：限域 Se 手性',note:'第二条路线把问题推到更接近单链的尺度。单根 Se 链可以是直链，也可以是螺旋链。我们真正要测的是成链阶段的左右手比例是否随圆偏振旋向反号。已成链后再翻转手性会涉及解旋、断键和重组，首轮不应把它和新生链的手性选择混在一起。',refs:[['Flexible Selenium Nanowires，Advanced Materials 2025','https://doi.org/10.1002/adma.202501821'],['Optoelectronic Manifestation of Chiral Hopping in Se Chains，ACS Nano 2023','https://doi.org/10.1021/acsnano.3c03893']]},
+  {short:'方向二：管径先验',note:'碳管不是一个无关紧要的容器。已报道样品显示，约零点七三纳米时可形成单根直链，约零点八八纳米时出现单根螺旋链，更宽时会出现两根平行链或多链。你们现有方案记录的是外径，首批实验必须补上逐管内径和链构型统计，否则还无法知道有多少样品真正适合做手性实验。',refs:[['Flexible Selenium Nanowires，Advanced Materials 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12355565/'],['Structure of Se in AlPO4-5 Channels，HKUST Repository','https://repository.hkust.edu.hk/ir/Record/1783.1-22993']]},
+  {short:'方向二：手性判据',note:'圆二色性或光电流变化可以说明复合体系对旋向敏感，不能单独证明管内 Se 链的绝对手性改变。需要先用模拟投影和多角度电镜建立左右手的判别能力，再在管径和宿主手性可比的组内随机分配左右圆偏振、线偏振和暗热对照。最终统计独立链，不能把同一条链的多帧图像当作独立样本。',refs:[['Complete Configuration of Single-Walled CNTs，Nature Nanotechnology 2021','https://www.nature.com/articles/s41565-021-00953-w'],['Atomic-Level Handedness Determination，Nature Communications 2020','https://www.nature.com/articles/s41467-020-15388-5'],['Enantioselective Se Lattices，Nature Communications 2025','https://doi.org/10.1038/s41467-025-59091-9']]},
+  {short:'方向三：局域成键',note:'第三条路线从激发态势能面开始。光改变电子占据后，原子核还在原位置，但原子受到的力已经变化。铜卤双链里，相邻铜靠近会增强 Cu 4s 轨道重叠并降低激发电子能量，同时会拉扯周围铜卤键。局部变形和电子能量降低共同决定自陷激子落在哪个构型。',refs:[['Emission Trend of Multiple STEs，ACS Energy Letters 2020','https://doi.org/10.1021/acsenergylett.9b02688']]},
+  {short:'方向三：三条路径',note:'理论模型提出了三种自陷构型，它们对应不同的铜铜成键和铜卤键重排。这里的三种结构是待验证的候选势阱，宽带发光本身不足以证明三种结构都在样品中占据。真正的实验目标，是把激发态结构分支与局部配位变化同时测出来。',refs:[['Emission Trend of Multiple STEs，ACS Energy Letters 2020','https://doi.org/10.1021/acsenergylett.9b02688'],['Self-Trapped and Free Exciton Dynamics，Advanced Optical Materials 2022','https://doi.org/10.1002/adom.202200005']]},
+  {short:'方向三：飞秒时机',note:'时延要对准的是相干晶格振动的相位。以 121.7 cm⁻¹ 的拉曼峰为例，周期约二百七十四飞秒，半周期约一百三十七飞秒。第二束光在不同相位产生激子，原子的瞬时位置和速度就不同。自陷时间常数与振动周期是两个量，不能直接互相替代。',refs:[['CsCu2I3 Raman Modes under Pressure，Chinese Journal of High Pressure Physics 2023','https://doi.org/10.11858/gywlxb.20230607'],['Coherent Control of a Surface Structural Phase Transition，Nature 2020','https://www.nature.com/articles/s41586-020-2440-4']]},
+  {short:'方向三：成键证据',note:'两项 CsCu2I3 薄膜研究对十几皮秒过程给出了不同归属，说明单看衰减常数很容易把谱峰移动、冷却重组和真正的结构分支混在一起。首轮要固定吸收剂量、随机化时延、加入单束和长延时对照，同时改变重复频率排查累积加热。只有结构探针支持的构型比例周期变化，才能称为成键路径被选择。',refs:[['Direct Observation of Exciton Self-Trapping，JPCL 2020','https://doi.org/10.1021/acs.jpclett.0c01130'],['Self-Trapped and Free Exciton Dynamics，Advanced Optical Materials 2022','https://doi.org/10.1002/adom.202200005']]},
+];
+let current=0;
+const main=document.querySelector('main'), bar=document.querySelector('#bar'), counter=document.querySelector('#counter'), ref=document.querySelector('#footref');
+const notes=document.querySelector('#notes'), panel=document.querySelector('#panel'), body=document.querySelector('#panelBody'), title=document.querySelector('#panelTitle');
+function render(i,replace=false){
+ current=Math.max(0,Math.min(total-1,i));
+ sections.forEach((s,k)=>s.classList.toggle('active',k===current));
+ const navStarts=[...document.querySelectorAll('nav button[data-goto]')].map(b=>({button:b,index:Number(b.dataset.goto)-1})),activeNav=navStarts.filter(x=>x.index<=current).at(-1)?.button;
+ navStarts.forEach(x=>{if(x.button===activeNav)x.button.setAttribute('aria-current','page');else x.button.removeAttribute('aria-current')});
+ counter.innerHTML='<b>'+String(current+1).padStart(2,'0')+'</b> / '+String(total).padStart(2,'0');
+ bar.style.width=((current+1)/total*100)+'%';
+ ref.textContent=refs[current]?.short||'';
+ if(replace)history.replaceState(null,'','#'+(current+1));
+ if(window.renderChainDiagrams)requestAnimationFrame(window.renderChainDiagrams);
+}
+function go(i){render(i,true)}
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.goto)-1)));
+document.querySelector('#next').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>';
+document.querySelector('#back').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg>';
+document.querySelector('#next').onclick=()=>go(current+1);document.querySelector('#back').onclick=()=>go(current-1);
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(current+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}
+ if(e.key.toLowerCase()==='f'){document.querySelector('#full').click()}
+ if(e.key==='Escape'){panel.close()}
+});
+const buildPanel=(kind='toc')=>{
+ body.innerHTML='';
+ if(kind==='toc'){
+  title.textContent='目录';
+  refs.forEach((r,i)=>{const b=document.createElement('button');b.className='page';b.setAttribute('aria-current',i===current?'page':'false');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><span>'+r.short+'</span>';b.onclick=()=>{go(i);panel.close()};body.append(b)})
+  const p=document.createElement('p');p.className='shortcuts';p.textContent='键盘：← → 翻页，F 全屏，Esc 关闭侧栏';body.append(p)
+ }else{
+  const r=refs[current]||{};title.textContent=r.short||'讲稿与文献';
+  const p=document.createElement('p');p.textContent=r.note||'';body.append(p);
+  if(r.refs?.length){const h=document.createElement('h3');h.textContent='出处';body.append(h);const ol=document.createElement('ol');r.refs.forEach(([name,url])=>{const li=document.createElement('li');const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noreferrer';a.textContent=name;li.append(a);ol.append(li)});body.append(ol)}
+  const b=document.createElement('button');b.className='page';b.textContent='打开目录';b.onclick=()=>buildPanel('toc');body.append(b)
+ }
+};
+document.querySelector('#toc').onclick=()=>{buildPanel('toc');panel.showModal()};
+notes.onclick=()=>{buildPanel('notes');panel.showModal()};
+document.querySelector('#xPanel').onclick=()=>panel.close();
+document.querySelector('#full').onclick=async()=>{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.();else await document.exitFullscreen?.()};
+document.querySelector('#hand').title='改变读出圆偏振光的旋向';
+const hash=Number(location.hash.slice(1));render(Number.isFinite(hash)&&hash>0?hash-1:0,false);
+})();
+</script>
+</body></html>
+
