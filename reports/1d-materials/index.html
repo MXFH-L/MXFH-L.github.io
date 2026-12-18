@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="一维材料文献调研，涵盖硒与反谐振空芯光纤、五种光电器件、双壁碳纳米管的氧化纯化与内腔可达性。"><title>一维材料 · 四篇专题汇报</title>
+<meta name="description" content="五篇专题汇报，讨论硒链与空芯光纤、光电器件、双壁碳纳米管填充、光场调控和一维晶体薄膜的失配应力释放。"><title>一维材料 · 五篇专题汇报</title>
 <style>
 :root{--ink:#122e39;--red:#bd4126;--soft:#49636a;--line:#bcccca}
 *{box-sizing:border-box}
@@ -36,15 +36,28 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:900px){#gallery{display:block}.story{margin-bottom:1.6em}.view{height:270px}.top{align-items:start;flex-direction:column;gap:1.1em}.top p{width:100%;max-width:38em}h2{font-size:1.5em}.eyebrow{font-size:.83em}footer{align-items:start;flex-direction:column}.wrap{max-width:650px}.story br{display:none}}
 @media(max-width:480px){.view{height:208px}.brand{gap:.4em}header{font-size:.92em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-header a.eyebrow{display:inline-block;color:#145b60}header a.eyebrow:hover,footer a:hover{text-decoration:underline}</style>
+header a.eyebrow{display:inline-block;color:#145b60}header a.eyebrow:hover,footer a:hover{text-decoration:underline}
+.top p{width:min(54%,43em)}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 4%;align-items:start;padding-bottom:0}
+.feature .view{grid-column:2;grid-row:1/5;height:clamp(255px,24vw,410px);background:white;align-self:center}
+.feature .meta,.feature h2,.feature p,.feature .open{grid-column:1}
+.feature .meta{margin-bottom:0}
+.feature h2{font-size:clamp(31px,2.85vw,52px);align-self:center;margin:.6em 0 .4em}
+.feature p{max-width:33em;line-height:1.8}
+.feature .open{align-self:end}
+.feature img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:900px){.top p{width:100%}.feature{display:flex;padding-bottom:1em}.feature .meta{width:100%;margin-bottom:1em}.feature .view{height:auto;aspect-ratio:1.8}.feature .open{align-self:stretch}.feature h2{font-size:1.5em;align-self:start}.feature p{max-width:none}}
+</style>
 <body><div class="wrap"><header><a class="brand" href="/" aria-label="返回梦醒繁花落首页"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M6 23L17 10L29 23L40 10M6 29L17 16L29 29L40 16" stroke="#183a46" fill="none" stroke-width="2.6"/><g fill="#bc4023"><circle cx="6" cy="23" r="4.3"/><circle cx="17" cy="10" r="4.3"/><circle cx="29" cy="23" r="4.3"/><circle cx="40" cy="10" r="4.3"/></g></svg>一维材料</a><a class="eyebrow" href="/reports/">返回全部汇报 ↗</a></header>
-<main><div class="top"><h1>一维材料</h1><p>硒链怎样进入光纤？哪些链状材料适合做光电器件？怎样确认客体进入了碳管内腔？光能否调控原子链结构？</p></div><div id="gallery"></div></main>
-<footer><span>进入汇报后，按 F 全屏，按 M 打开目录，按 S 查看文献。</span><span>投屏备份　<a href="assets/fiber.pdf">光纤</a>　<a href="assets/devices.pdf">器件</a>　<a href="assets/dwcnt.pdf">双壁碳管</a></span></footer></div>
+<main><div class="top"><h1>一维材料</h1><p>硒链怎样进入光纤？哪些链状材料适合做光电器件？怎样确认客体进入了碳管内腔？光能否调控原子链结构？一维晶体薄膜如何释放失配应力？</p></div><div id="gallery"></div></main>
+<footer><span>进入汇报后，按 F 全屏，按 M 打开目录，按 S 查看文献。</span><span>投屏备份　<a href="assets/fiber.pdf">光纤</a>　<a href="assets/devices.pdf">器件</a>　<a href="assets/dwcnt.pdf">双壁碳管</a>　<a href="assets/misfit.pdf">失配应力</a></span></footer></div>
 
 <template id="topics">
 <script data-topic="fiber" src="assets/fiber.js"></script>
 <script data-topic="devices" src="assets/devices.js"></script>
 <script data-topic="dwcnt" src="assets/dwcnt.js"></script>
+<script data-topic="misfit" src="assets/misfit.js"></script>
+<img id="misfit-cover" src="assets/misfit-tas3.jpg" alt="准一维 TaS₃ 的链结构、元素分布与电镜像，Taheri 等">
 </template>
 <script>
 function renderCatalog(){
@@ -112,12 +125,15 @@ return `<div class="cover" data-enter><div class="kicker">${k}</div><h1>${title}
 }
 
 
-const names=["?topic=fiber","?topic=devices","?topic=dwcnt",'/reports/1d-materials/chain-optics/'],titles=["一维链状材料与空芯光纤的集成","从一维链状材料的性质到五种光电器件","DWCNT 氧化纯化与内腔可达性",'光与一维原子链的三个研究方向']
-const intros=['微米孔道为什么更适合内壁成膜？用薄壁光谱对比硒膜厚度与链轴取向的影响。','从边界态、铁电极化到手性增益，比较五种器件的工作原理与关键判据。','对照七组处理条件和十三张显微图，分清管端开口、整体负载与管腔可达性。','偏振与脉冲时延能否控制原子链的取向、螺旋手性与局域成键？']
-const headings=['一维链状材料与<br>空芯光纤的集成','从一维链状材料的性质<br>到五种光电器件','DWCNT 氧化纯化<br>与内腔可达性','光与一维原子链的<br>三个研究方向']
+const names=["?topic=fiber","?topic=devices","?topic=dwcnt",'/reports/1d-materials/chain-optics/','?topic=misfit'],titles=["一维链状材料与空芯光纤的集成","从一维链状材料的性质到五种光电器件","DWCNT 氧化纯化与内腔可达性",'光与一维原子链的三个研究方向','一维晶体薄膜如何释放失配应力？']
+const intros=['微米孔道为什么更适合内壁成膜？用薄壁光谱对比硒膜厚度与链轴取向的影响。','从边界态、铁电极化到手性增益，比较五种器件的工作原理与关键判据。','对照七组处理条件和十三张显微图，分清管端开口、整体负载与管腔可达性。','偏振与脉冲时延能否控制原子链的取向、螺旋手性与局域成键？','对于具有强各向异性晶体结构的一维材料，传统失配位错能否解释晶格失配引起的应力弛豫？是否存在一维晶体特有的应力释放机制？']
+const headings=['一维链状材料与<br>空芯光纤的集成','从一维链状材料的性质<br>到五种光电器件','DWCNT 氧化纯化<br>与内腔可达性','光与一维原子链的<br>三个研究方向','一维晶体薄膜如何<br>释放失配应力？']
 const pics=[cover(),deviceArt(),tubeArt(),'<svg viewBox="0 0 600 340" width="100%" height="100%"><circle cx="50" cy="170.0" r="8" fill="#087875"/><circle cx="60" cy="189.0" r="8" fill="#087875"/><circle cx="70" cy="206.9" r="8" fill="#087875"/><circle cx="80" cy="222.8" r="8" fill="#087875"/><circle cx="90" cy="235.5" r="8" fill="#087875"/><circle cx="100" cy="244.6" r="8" fill="#087875"/><circle cx="110" cy="249.3" r="8" fill="#087875"/><circle cx="120" cy="249.5" r="8" fill="#087875"/><circle cx="130" cy="245.2" r="8" fill="#087875"/><circle cx="140" cy="236.5" r="8" fill="#087875"/><circle cx="150" cy="224.0" r="8" fill="#087875"/><circle cx="160" cy="208.5" r="8" fill="#087875"/><circle cx="170" cy="190.7" r="8" fill="#087875"/><circle cx="180" cy="171.7" r="8" fill="#087875"/><circle cx="190" cy="152.7" r="8" fill="#087875"/><circle cx="200" cy="134.6" r="8" fill="#087875"/><circle cx="210" cy="118.6" r="8" fill="#087875"/><circle cx="220" cy="105.5" r="8" fill="#087875"/><circle cx="230" cy="96.1" r="8" fill="#087875"/><circle cx="240" cy="90.9" r="8" fill="#087875"/><circle cx="250" cy="90.3" r="8" fill="#087875"/><circle cx="260" cy="94.3" r="8" fill="#087875"/><circle cx="270" cy="102.5" r="8" fill="#087875"/><circle cx="280" cy="114.7" r="8" fill="#087875"/><circle cx="290" cy="130.0" r="8" fill="#087875"/><circle cx="300" cy="147.6" r="8" fill="#087875"/><circle cx="310" cy="166.5" r="8" fill="#087875"/><circle cx="320" cy="185.6" r="8" fill="#087875"/><circle cx="330" cy="203.8" r="8" fill="#087875"/><circle cx="340" cy="220.1" r="8" fill="#087875"/><circle cx="350" cy="233.5" r="8" fill="#087875"/><circle cx="360" cy="243.2" r="8" fill="#087875"/><circle cx="370" cy="248.8" r="8" fill="#087875"/><circle cx="380" cy="249.8" r="8" fill="#087875"/><circle cx="390" cy="246.3" r="8" fill="#087875"/><circle cx="400" cy="238.4" r="8" fill="#087875"/><circle cx="410" cy="226.5" r="8" fill="#087875"/><circle cx="420" cy="211.5" r="8" fill="#087875"/><circle cx="430" cy="194.0" r="8" fill="#087875"/><circle cx="440" cy="175.2" r="8" fill="#087875"/><circle cx="450" cy="156.1" r="8" fill="#087875"/><circle cx="460" cy="137.7" r="8" fill="#087875"/><circle cx="470" cy="121.3" r="8" fill="#087875"/><circle cx="480" cy="107.6" r="8" fill="#087875"/><circle cx="490" cy="97.5" r="8" fill="#087875"/><circle cx="500" cy="91.5" r="8" fill="#087875"/><circle cx="510" cy="90.1" r="8" fill="#087875"/><circle cx="520" cy="93.2" r="8" fill="#087875"/><circle cx="530" cy="100.8" r="8" fill="#087875"/><circle cx="540" cy="112.3" r="8" fill="#087875"/><circle cx="550" cy="127.1" r="8" fill="#087875"/><circle cx="50" cy="170.1" r="8" fill="#c44324"/><circle cx="60" cy="151.1" r="8" fill="#c44324"/><circle cx="70" cy="133.2" r="8" fill="#c44324"/><circle cx="80" cy="117.3" r="8" fill="#c44324"/><circle cx="90" cy="104.5" r="8" fill="#c44324"/><circle cx="100" cy="95.5" r="8" fill="#c44324"/><circle cx="110" cy="90.7" r="8" fill="#c44324"/><circle cx="120" cy="90.5" r="8" fill="#c44324"/><circle cx="130" cy="94.8" r="8" fill="#c44324"/><circle cx="140" cy="103.4" r="8" fill="#c44324"/><circle cx="150" cy="115.9" r="8" fill="#c44324"/><circle cx="160" cy="131.4" r="8" fill="#c44324"/><circle cx="170" cy="149.2" r="8" fill="#c44324"/><circle cx="180" cy="168.1" r="8" fill="#c44324"/><circle cx="190" cy="187.2" r="8" fill="#c44324"/><circle cx="200" cy="205.3" r="8" fill="#c44324"/><circle cx="210" cy="221.3" r="8" fill="#c44324"/><circle cx="220" cy="234.5" r="8" fill="#c44324"/><circle cx="230" cy="243.9" r="8" fill="#c44324"/><circle cx="240" cy="249.1" r="8" fill="#c44324"/><circle cx="250" cy="249.7" r="8" fill="#c44324"/><circle cx="260" cy="245.8" r="8" fill="#c44324"/><circle cx="270" cy="237.5" r="8" fill="#c44324"/><circle cx="280" cy="225.4" r="8" fill="#c44324"/><circle cx="290" cy="210.1" r="8" fill="#c44324"/><circle cx="300" cy="192.5" r="8" fill="#c44324"/><circle cx="310" cy="173.6" r="8" fill="#c44324"/><circle cx="320" cy="154.5" r="8" fill="#c44324"/><circle cx="330" cy="136.3" r="8" fill="#c44324"/><circle cx="340" cy="120.0" r="8" fill="#c44324"/><circle cx="350" cy="106.6" r="8" fill="#c44324"/><circle cx="360" cy="96.8" r="8" fill="#c44324"/><circle cx="370" cy="91.2" r="8" fill="#c44324"/><circle cx="380" cy="90.2" r="8" fill="#c44324"/><circle cx="390" cy="93.7" r="8" fill="#c44324"/><circle cx="400" cy="101.6" r="8" fill="#c44324"/><circle cx="410" cy="113.4" r="8" fill="#c44324"/><circle cx="420" cy="128.4" r="8" fill="#c44324"/><circle cx="430" cy="145.9" r="8" fill="#c44324"/><circle cx="440" cy="164.7" r="8" fill="#c44324"/><circle cx="450" cy="183.8" r="8" fill="#c44324"/><circle cx="460" cy="202.2" r="8" fill="#c44324"/><circle cx="470" cy="218.6" r="8" fill="#c44324"/><circle cx="480" cy="232.3" r="8" fill="#c44324"/><circle cx="490" cy="242.5" r="8" fill="#c44324"/><circle cx="500" cy="248.5" r="8" fill="#c44324"/><circle cx="510" cy="249.9" r="8" fill="#c44324"/><circle cx="520" cy="246.8" r="8" fill="#c44324"/><circle cx="530" cy="239.3" r="8" fill="#c44324"/><circle cx="540" cy="227.8" r="8" fill="#c44324"/><circle cx="550" cy="213.0" r="8" fill="#c44324"/></svg>']
-$('gallery').innerHTML=defs+names.map((nm,i)=>`<a class="story" href="${nm}" aria-label="${titles[i]}"><div class="meta"><span><span class="number">0${i+1}</span>　${['光纤集成','光电器件','管腔填充','光场调控'][i]}</span><span>${[19,13,11,12][i]} 页</span></div><div class="view">${pics[i]}</div><h2>${headings[i]}</h2><p>${intros[i]}</p><div class="open">进入汇报${arrow}</div></a>`).join('')
-
+pics.push($('topics').content.getElementById('misfit-cover').outerHTML)
+$('gallery').innerHTML=defs+names.map((nm,i)=>`<a class="story" href="${nm}" aria-label="${titles[i]}"><div class="meta"><span><span class="number">0${i+1}</span>　${['光纤集成','光电器件','管腔填充','光场调控','异质外延'][i]}</span><span>${[19,13,11,12,11][i]} 页</span></div><div class="view">${pics[i]}</div><h2>${headings[i]}</h2><p>${intros[i]}</p><div class="open">进入汇报${arrow}</div></a>`).join('')
+const feature=$('gallery').lastElementChild
+feature.classList.add('feature')
+$('gallery').prepend(feature)
 }
 const selectedTopic = new URLSearchParams(location.search).get('topic')
 const deckSource = Array.from(document.getElementById('topics').content.querySelectorAll('script')).find(el=>el.dataset.topic===selectedTopic)
