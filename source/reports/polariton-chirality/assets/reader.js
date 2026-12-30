@@ -23,7 +23,7 @@ const refs=[
 ['Te 介电响应 · Caldwell','块体寻常光折射率。','https://refractiveindex.info/?shelf=main&book=Te&page=Caldwell-o'],
 ['Te 介电响应 · Caldwell','块体非常光折射率。','https://refractiveindex.info/?shelf=main&book=Te&page=Caldwell-e']
 ];
-const captions=['7 微米的光可以被压缩到多小？','光如何带动原子一起振动？','双曲面为何容得下更大的波矢？','各向异性衬底如何改变波前？','一维碲链的两种螺旋手性','高波矢下的天然旋光','两种界面假设下的信号','怎样区分体旋光与界面贡献？'];
+const captions=['7 微米的光可以被压缩到多小？','光如何带动原子一起振动？','双曲色散为何允许更大的波矢？','各向异性衬底如何改变波前？','一维碲链的两种螺旋手性','高波矢下的天然旋光','两种界面假设下的信号','怎样区分体旋光与界面贡献？'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const state={waves:{value:25},bn:{},iso:{detail:2,cut:.46},fronts:{value:1.29},te:{},stack:{},chart:{value:30}};
 for(const item of Object.values(state)) Object.assign(item,{time:0,yaw:0,tilt:0,paused:reduce.matches,detail:item.detail||0})
@@ -139,7 +139,7 @@ function dialog(mode){
  if(page===6)focus.push(17,18)
  const row=i=>'<a href="'+refs[i][2]+'" target="_blank" rel="noopener noreferrer">'+refs[i][0]+' ↗</a><small>'+refs[i][1]+'</small>';
  $('sheetTitle').textContent=toc?'汇报目录':(mode==='cal'?'计算说明':'文献与说明 · '+sz(page+1))
- $('sheetBody').innerHTML=toc?captions.map((t,i)=>'<button data-go="'+i+'" '+(i===page?'aria-current="page"':'')+'><span>'+sz(i+1)+'</span>'+t+'</button>').join('')+'<p><small>← → 翻页　 M 目录　 S 文献　 F 全屏　 Esc 关闭</small></p><a href="/reports/">返回全部汇报 ↗</a>':
+ $('sheetBody').innerHTML=toc?captions.map((t,i)=>'<button data-go="'+i+'" '+(i===page?'aria-current="page"':'')+'><span>'+sz(i+1)+'</span>'+t+'</button>').join('')+'<p><small>← → 翻页　 M 目录　 S 文献　 F 全屏　 Esc 关闭</small></p><a href="/reports/1d-materials/">← 返回一维材料目录</a>':
   (page===6?models:'')+focus.map(row).join('')+'<details><summary>其他章节的参考文献</summary>'+refs.map((_,i)=>focus.includes(i)?'':row(i)).join('')+'</details>'
  if(toc)qa('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go))
  sheet.showModal();sheet.scrollTop=0;repaint()

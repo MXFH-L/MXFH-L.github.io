@@ -69,6 +69,17 @@ test('real rendered pages link to existing routes, preserve posts and keep draft
     }
   }
   const home = await html(hexo, '/');
+  const collection = '/reports/1d-materials/';
+  const topic = collection + 'polariton-chirality/';
+  for (const page of [home, await html(hexo, 'reports/')]) {
+    assert.ok(page.includes('href="' + collection + '"'));
+    assert.ok(!page.includes('href="/reports/polariton-chirality/"'));
+  }
+  assert.ok((await html(hexo, collection)).includes(topic));
+  assert.ok((await html(hexo, topic)).includes('href="' + collection + '"'));
+  assert.ok(routes.has(topic.slice(1) + 'assets/reader.js'));
+  assert.ok((await html(hexo, 'reports/polariton-chirality/')).includes(
+    'location.replace("' + topic + '" + location.search + location.hash)'));
   for (const [, srcset] of home.matchAll(/srcset="([^"]+)"/g)) {
     for (const candidate of srcset.split(',')) {
       const url = candidate.trim().split(/\s+/)[0];
