@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>从深亚波长光场到一维碲链的手性 · 梦醒繁花落</title>
+<meta name="description" content="八页交互汇报。从 hBN 的晶格振动、双曲色散和光场约束，到碲螺旋链的左右手性。比较体旋光与界面响应对极化激元的影响。">
+<meta name="author" content="Yuyuan Wu">
+<meta name="theme-color" content="#f7f7f0">
+<link rel="canonical" href="https://mxfh-l.github.io/reports/1d-materials/polariton-chirality/">
+<meta property="og:title" content="从深亚波长光场到一维碲链的手性">
+<meta property="og:url" content="https://mxfh-l.github.io/reports/1d-materials/polariton-chirality/">
+<meta property="og:type" content="article">
+<meta property="og:description" content="压缩光场后，左右手晶体会更容易区分吗？">
+<meta property="og:image" content="https://mxfh-l.github.io/reports/1d-materials/polariton-chirality/assets/cover.png">
+<link rel="icon" type="image/svg+xml" href="assets/flower.svg">
+<link rel="image_src" href="assets/cover.png">
+<link rel="stylesheet" href="assets/paper.css">
+<script defer src="assets/lattices.js"></script>
+<script defer src="assets/dispersion.js"></script>
+<script defer src="assets/plates.js"></script>
+<script defer src="assets/scan.js"></script>
+<script defer src="assets/reader.js"></script>
+</head>
+<body>
+<a href="#body" class="skip">跳到正文</a>
+<div id="deck">
+<header>
+  <a class="brand" href="/reports/1d-materials/" aria-label="返回一维材料目录" title="返回一维材料目录"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M6 23L17 10L29 23L40 10M6 29L17 16L29 29L40 16" stroke="#183a46" fill="none" stroke-width="2.6"/><g fill="#bc4023"><circle cx="6" cy="23" r="4.3"/><circle cx="17" cy="10" r="4.3"/><circle cx="29" cy="23" r="4.3"/><circle cx="40" cy="10" r="4.3"/></g></svg>一维材料</a>
+  <span class="series">光学工程<span> / </span>研究设想</span>
+  <div class="tools">
+    <button id="toc" title="目录 (M)" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>目录</button>
+    <button id="refs" title="文献与模型说明 (S)" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>文献</button>
+    <button id="full" class="square" title="全屏 (F)" aria-label="进入全屏"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+  </div>
+</header>
+<main id="body" tabindex="-1">
+  <section class="spread hero" data-name="光场压缩" data-refs="0" data-enter>
+    <div class="story">
+      <div class="tag">光场压缩 <i></i> 01</div>
+      <h1>把光压缩到<br class="break"><em>纳米尺度</em></h1>
+      <p class="lead">从六方氮化硼的双曲声子极化激元，到<span style="white-space:nowrap">一维碲链</span>的晶格手性。</p>
+      <p>把波长压缩到真空波长的几十分之一，能否让我们更容易分辨晶体的左右手性？</p>
+      <div class="by">Yuyuan Wu<span>2026.12.30</span></div>
+    </div>
+    <div class="plate">
+      <div class="view"><canvas id="waves" role="img" aria-label="同一段距离内，真空光波和面内极化激元波的空间周期比较"></canvas></div>
+      <div class="adjust">
+        <label for="compress">波长压缩比 <output id="ratio">25×</output></label>
+        <input id="compress" type="range" min="1" max="50" value="25">
+        <output id="waveLength" for="compress">280 nm</output>
+        <button class="play square" aria-label="暂停动画"></button>
+      </div>
+      <div class="aside">深亚波长示意 · 固定光频，仅按压缩比换算波长。</div>
+    </div>
+  </section>
+  <section hidden class="spread" data-name="晶格振动" data-refs="1,0">
+    <div class="story">
+      <div class="tag">晶格振动 <i></i> 02</div>
+      <h2>光如何带动<br>原子一起振动？</h2>
+      <p class="lead">在六方氮化硼（hBN）中，红外电场能驱动硼、氮两套子晶格反向振动。</p>
+      <p>正负电荷中心发生相对位移，产生交变电极化。极化又改变周围电场，晶格振动与电磁场耦合成一种共同传播的模式。</p>
+      <div class="insight"><strong>声子极化激元</strong><span>Phonon polariton</span></div>
+    </div>
+    <div class="plate">
+      <div class="ribbon"><span><b class="bead teal"></b>B　硼</span><span><b class="bead orange"></b>N　氮</span><span class="end">层内光学振动</span></div>
+      <div class="view"><canvas class="spin" id="bn" role="img" aria-label="硼与氮组成的蜂窝晶格，两种原子沿相反方向运动"></canvas></div>
+      <div class="ctrl"><div class="switch" data-key="bn" aria-label="振动状态"><button aria-pressed="true">反向振动</button><button aria-pressed="false">平衡位置</button></div><span class="end hint">拖动旋转</span><button class="reset square" aria-label="复位视角"></button><button class="play square" aria-label="暂停动画"></button></div>
+      <div class="aside">单层视图，原子位移放大，振动已放慢。</div>
+    </div>
+  </section>
+  <section hidden class="spread" data-name="双曲色散" data-refs="2,3,4">
+    <div class="story">
+      <div class="tag">双曲色散 <i></i> 03</div>
+      <h2>双曲色散为何允许<br>更大的波矢？</h2>
+      <p class="lead">面内与面外的声子共振频率不同。在上双曲频带，面内介电常数 ε<sub>t</sub> 的实部为负，面外 ε<sub>z</sub> 的实部为正。</p>
+      <div class="formula" aria-label="面内波矢平方除以面外介电常数，减去面外波矢平方除以面内介电常数绝对值，等于真空波数平方"><span class="frac"><span>q²</span><span>ε<sub>z</sub></span></span> − <span class="frac"><span>k<sub>z</sub>²</span><span>|ε<sub>t</sub>|</span></span><span>= k<sub>0</sub>²</span></div>
+      <p>固定频率时，真空波数 <i>k</i><sub>0</sub> 不变。左边两项可相互抵消，面内波矢 <i>q</i> 因此可以很大，波长 2π/<i>q</i> 随之缩短。</p>
+      <div class="note">等频面描述允许的波矢。水平切开双曲面，截线仍是圆。</div>
+    </div>
+    <div class="plate">
+      <div class="ctrl"><div class="switch" data-key="iso" aria-label="等频面类型"><button aria-pressed="false">球面</button><button aria-pressed="false">椭球面</button><button aria-pressed="true">双曲面</button></div><span class="end hint">拖动旋转</span><button class="reset square" aria-label="复位视角"></button></div>
+      <div class="view"><canvas class="spin" id="iso" role="img" aria-label="三维等频面及其水平截面的形状"></canvas></div>
+      <div class="adjust"><label for="cut">横切高度</label><input type="range" id="cut" min="-90" max="90" value="46"><output id="heightCut" for="cut">46%</output></div>
+      <div class="aside" id="shapeNote">hBN 体材料示意 · 1460 cm⁻¹ · 忽略损耗</div>
+    </div>
+  </section>
+  <section hidden class="spread" data-name="面内传播" data-refs="5,3,6">
+    <div class="story">
+      <div class="tag">面内传播 <i></i> 04</div>
+      <h2>换一层衬底，<br>圆形波前变椭圆</h2>
+      <p class="lead">在面内各向同性的环境中，hBN 同一支模式向各个方向传播时波长相同。</p>
+      <p>让 hBN 贴在碲（Te）晶片上。倏逝场伸入下方的 Te，沿螺旋轴与垂直于轴的介电响应不同，波前随之改变。</p>
+      <div class="fact"><b>1.29</b><span>Gong 等在 1397 cm⁻¹ 测得的<br>沿轴与垂轴波矢之比</span></div>
+      <div class="note">椭圆波前能辨认晶轴。它还能分辨左右手性吗？</div>
+    </div>
+    <div class="plate">
+      <div class="ribbon"><span>实空间 · 等相位波前</span><span class="end">点源激发示意</span></div>
+      <div class="view"><canvas id="fronts" role="img" aria-label="等向环境中的圆形波前和各向异性衬底上的椭圆波前"></canvas></div>
+      <div class="adjust"><label for="anis">沿轴 / 垂轴波矢比</label><input id="anis" type="range" min="100" max="155" value="129"><output id="aniVal" for="anis">1.29</output><button class="play square" aria-label="暂停动画"></button></div>
+      <div class="aside">理想椭圆模型。1.29 对应已发表实验，其余取值用于对比。</div>
+    </div>
+  </section>
+  <section hidden class="spread" data-name="一维螺旋链" data-refs="7,8">
+    <div class="story">
+      <div class="tag">一维螺旋链 <i></i> 05</div>
+      <h2>同一条轴，<br>两种螺旋手性</h2>
+      <p class="lead">三方碲沿晶体 <i>c</i> 轴形成螺旋原子链。每转一圈，链上排列三个 Te 原子。</p>
+      <p>把链轴排齐，仍可能同时存在左手链与右手链。即使两种晶体的主轴折射率相同，天然旋光的方向也可以相反。</p>
+      <div class="note">设想制备两张取向、直径和填充率匹配的 Te 纳米线膜，只交换晶格的左右手性。</div>
+    </div>
+    <div class="plate">
+      <div class="mirror"><span>左手螺旋</span><span>右手螺旋</span></div>
+      <div class="view"><canvas class="spin" id="te" role="img" aria-label="左右手碲螺旋链具有相同的轴向，互为镜像"></canvas></div>
+      <div class="ctrl"><div class="switch" data-key="te" aria-label="链的层次"><button aria-pressed="true">单条原子链</button><button aria-pressed="false">取向链束</button></div><span class="end hint">拖动旋转</span><button class="reset square" aria-label="复位视角"></button></div>
+      <div class="aside">铜色曲线引导视线，球棍表示原子与链内成键。</div>
+    </div>
+  </section>
+  <section hidden class="spread" data-name="手性耦合" data-refs="8,9,10,11">
+    <div class="story">
+      <div class="tag">手性耦合 <i></i> 06</div>
+      <h2>光场越集中，<br>手性越容易辨认吗？</h2>
+      <p>减薄 hBN，可以在固定频率下增大面内波矢。Te 的极化还取决于波矢，这种空间色散可用一阶展开描述。</p>
+      <div class="formula compact">ε<sub>ij</sub>(ω, <b>k</b>) ≈ ε<sub>ij</sub>⁽⁰⁾ <span class="sign" id="term">+ i γ<sub>ijl</sub> k<sub>l</sub></span></div>
+      <p>交换晶体手性，旋光项反号。增大波矢可能使这一项变大，但强约束也让电场趋近准静态，抑制横向偏振转换。</p>
+      <div class="note">关键在于区分晶体内部和界面各自贡献了多少信号。</div>
+    </div>
+    <div class="plate">
+      <div class="ribbon"><span>hBN / 取向 Te 纳米线膜</span><span class="end">拟议结构</span></div>
+      <div class="view"><canvas id="stack" role="img" aria-label="六方氮化硼覆盖同向碲纳米线，比较相对于链轴正负四十五度的传播"></canvas></div>
+      <div class="ctrl"><div class="switch" data-key="stack" aria-label="晶体手性"><button aria-pressed="true">左手 Te</button><button aria-pressed="false">右手 Te</button></div><span class="end" id="odd">旋光项　+γ</span></div>
+      <div class="aside">以左手样品的张量为 γ。符号表示相对翻转，未指定绝对旋光方向。</div>
+    </div>
+  </section>
+  <section hidden class="result" data-name="界面与信号" data-refs="12,10,11,4">
+    <div class="summary">
+      <div class="tag">界面与信号 <i></i> 07　/　模型初算</div>
+      <h2>界面如何改变手性信号的强弱？</h2>
+      <p>保持频率和体旋光参数不变。减薄 hBN 时，两种模型的横场比均减小，斜向波矢差却在标准边界下减小、加入界面极化后增大。</p>
+    </div>
+    <div class="ribbon legend"><span><i class="line"></i>标准电磁边界 P</span><span><i class="line g"></i>对称化梯度界面 G</span><span class="end">1460 cm⁻¹　·　连续 Te 膜</span></div>
+    <div class="plots">
+      <div class="plot"><div class="plotname">沿轴的横场比 <span>|E<sub>y</sub>/E<sub>z</sub>|</span></div><canvas id="chartR" role="img" aria-label="沿轴传播时横场比随厚度变化，两种模型的幅度均随光场压缩减小"></canvas><div id="rvalues"></div></div>
+      <div class="plot"><div class="plotname">斜向波矢差 <span>|D<sub>45</sub>| · 对数轴</span></div><canvas id="chartD" role="img" aria-label="正负45度的归一化波矢差，随减薄一种变小，另一种变大"></canvas><div id="dvalues"></div></div>
+    </div>
+    <div class="scanfoot">
+      <div class="adjust"><label for="thick">hBN <output id="thVal" for="thick">30 nm</output></label><input id="thick" type="range" min="10" max="60" value="30" dir="rtl"></div>
+      <div class="switch" data-key="chart" aria-label="厚度路径"><button aria-pressed="true">Te 固定 10 nm</button><button aria-pressed="false">两层等比缩放</button></div>
+      <span id="compression"></span>
+    </div>
+    <div class="aside">D<sub>45</sub> 为 ±45° 两方向波矢实部之差除以两者之和。试设 K<sub>∥</sub> = −10⁻³，K<sub>⊥</sub> = +10⁻³。图示模型灵敏度，真实 Te 纳米线膜的信号量级仍待确定。<button id="modelNote" class="textlink">计算说明 ↗</button></div>
+  </section>
+  <section hidden class="endpage" data-name="验证路径" data-refs="9,5,13,14,15,16">
+    <div class="summary">
+      <div class="tag">验证路径 <i></i> 08</div>
+      <h2>先翻转晶格手性，再辨别信号来源</h2>
+      <p>若保持几何与取向一致，理论预期横场复振幅比与有符号斜向波矢差随手性反号。仅看幅值会丢失这一判据。</p>
+    </div>
+    <div class="directions">
+      <div><b>01</b><h3>推导增强与抑制的条件</h3><p>计算 Te 的两个独立旋光张量分量与损耗。比较不同 hBN 厚度和模式阶数，分离波矢与场重叠的影响。</p></div>
+      <div><b>02</b><h3>检验近场测量的分辨力</h3><p>先在连续晶片上比较左右手样品，再加入探针偏振串扰与晶轴误差。检验两类信号能否区分体旋光与界面贡献。</p></div>
+      <div><b>03</b><h3>从单晶薄片走向纳米线膜</h3><p>逐一改变线间距、填充率和手性比例，寻找手性信号可反转、几何背景可校准的结构。</p></div>
+    </div>
+    <div class="outlook"><h3>可借鉴的工作</h3><p><a href="https://www.nature.com/articles/s41467-026-77593-y" target="_blank" rel="noopener">李培宁等的近场研究 ↗</a> 可为传播测量提供参照，优先评估实验分辨力。<a href="https://doi.org/10.1002/adfm.202211527" target="_blank" rel="noopener">姚永刚等的脉冲沉积研究 ↗</a> 可借鉴其分步调控 Te 成核与生长的方法。脉冲电流能否在热效应之外选择 Se–Te 晶格手性，仍缺直接证据。</p></div>
+  </section>
+</main>
+<footer>
+  <span class="position"><strong id="page">01</strong> / 08</span>
+  <nav id="progress" aria-label="按页跳转"></nav>
+  <span id="pageName" aria-live="polite">光场压缩</span>
+  <div class="footnav">
+    <button id="prev" class="square" aria-label="上一页" title="上一页 (←)"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+    <button id="next" title="下一页 (→)"><span>晶格振动</span><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</footer>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="dh"><h2 id="sheetTitle">目录</h2><button id="dismiss" class="square" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+  <div id="sheetBody"></div>
+</dialog>
+<noscript>请启用 JavaScript 以浏览交互图形与其余七页。</noscript>
+</body>
+</html>
